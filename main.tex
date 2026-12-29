@@ -1,0 +1,523 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=29mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Rational Conjugacy of Prime-Order Torsion Units in Integral Group Rings},pdfauthor={Qian Peng and Peiwei Wu}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}[lemma]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\aug}{aug}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\title{Rational Conjugacy of Prime-Order Torsion Units\\in Integral Group Rings}
+\author{Qian Peng\thanks{Corresponding author: \texttt{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
+\date{December 29, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+For every finite group $G$, we prove that every normalized unit of prime order in $\mathbb ZG$ is conjugate in $\mathbb QG$ to an element of $G$, with no Sylow assumption and without the classification of finite simple groups.
+The key step is a classwise centralizer trace retraction. For each class of elements of order $p$, we realize the corresponding partial augmentation as a trace on a lattice that is a retract, modulo projectives, of the global fixed line.
+For a normalized unit $u$ of order $n$ and a prime $p\mid n$, the sum of its partial augmentations over each fibre of the $(n/p)$th power map equals the partial augmentation of $u^{n/p}$ at the image class.
+Consequently, if $n=p^a$ or $n=p^a q$ for distinct primes $p,q$ and $a\ge1$, then $G$ contains an element of order $n$. General prime-power rational conjugacy and equality of the full order spectra remain open. Eisele and Margolis disproved the unrestricted conjecture at composite order.
+\end{abstract}
+
+\section{Statements and strategy}\label{sec:1}
+
+The first Zassenhaus conjecture \cite{Zas} asks whether every torsion unit of augmentation one in the integral group ring of a finite group is conjugate to a group element in the rational group algebra. The prime-order case asks how the coefficients of a unit of order $p$ can be distributed among distinct conjugacy classes of elements of order $p$.
+
+Let $G$ be a finite group. The augmentation of $w=\sum_{h\in G}w_hh$ is $\sum_h w_h$. Write $V(\mathbb ZG)$ for the group of units of augmentation one and
+\[
+\varepsilon_s(w)=\sum_{h\in s^G} w_h
+\]
+for the partial augmentation at the conjugacy class $s^G$. We also put $\varepsilon_S=\varepsilon_s$ for $S=s^G$. The partial augmentations, one per class, sum to the augmentation.
+
+\begin{theorem}[Prime-order case of the first Zassenhaus conjecture]\label{th:1}
+Let $p$ be a prime and let $u\in V(\mathbb ZG)$ have order $p$. There are $a\in G$ of order $p$ and $X\in(\mathbb QG)^\times$ such that $uX=Xa$. More precisely, for every integer $j$, the unique class with nonzero partial augmentation for $u^j$ is $(a^j)^G$, where the value is one.
+\end{theorem}
+
+There is no restriction on Sylow subgroups. The proof uses elementary lattice arguments and finite-dimensional linear algebra. In particular it uses no classification of finite simple groups.
+
+\subsection*{Partial augmentations and earlier results}
+Higman's work on units of group rings \cite{Hig} includes the finite abelian case, in which a normalized torsion unit is itself a group element. Cohn and Livingstone \cite{CL} proved that the order of a torsion unit of augmentation one divides the exponent of $G$. The criterion of Marciniak, Ritter, Sehgal and Weiss \cite[Theorem~2.5]{MRSW} characterizes rational conjugacy by nonnegativity of all partial augmentations of the powers $u^d$ for $d$ dividing the order of $u$. We give the passage to rational conjugacy directly in Section~7.
+
+Eisele and Margolis \cite{EM18} constructed a counterexample of order $7\cdot19$. For prime order $p$, they proved rational conjugacy when a Sylow $p$-subgroup has order $p$ \cite[Theorem~1.2]{EM25}. Theorem~1 removes this hypothesis.
+
+Li \cite[Theorems~A--C]{Li} proves the prime graph assertion for all finite groups. For a unit of order $pr$, with $p,r$ distinct primes, his sums on the order sets $pr,p,r$ are $1,0,0$, respectively. More generally, his Theorem~B gives the sum on elements whose orders have the same $p$-part as the order of the unit. These sums allow cancellation between classes of the same order. We use Li's ideas of comparing periodic sequences and taking a trace on invariants \cite[Propositions~2.3 and~3.3]{Li}. His decomposition separates the external subgroup from the nontrivial diagonals collectively. We separate individual diagonals, including distinct commuting ones. All arguments needed below are proved here.
+
+\subsection*{The trace on a centralizer fixed lattice}
+To see the difficulty, let $G$ act on the left of $\mathbb Z_pG$ and let $t$ act by right multiplication by $u$. For $g$ of order $p$, the trace of $(g,t)$ is $|C_G(g)|\varepsilon_{g^{-1}}(u)$. We will realize the quotient by this centralizer order as the trace on a lattice which, up to projective summands, is a retract of the global fixed line. The rank of this line will force each partial augmentation to be zero or one.
+
+We state the lattice result for a cyclic group $T=\langle t\rangle$ of order $n$ divisible by $p$. For Theorem~\ref{th:1} one needs only $n=p$. Set $R=\mathbb Z_p$, $\tau=t^{n/p}$, and use left modules. A lattice is finite free over the coefficient ring. Projective means a direct summand of a finite free module over the indicated group ring. For a subgroup $D$, write $M^D$ for the vectors it fixes. Write $\chi_M(s,x)$ for the ordinary trace of $(s,x)$. We write $|x|$ for the order of an element. Brackets on maps mean passage modulo maps factoring through projectives over the group currently indicated.
+
+\begin{theorem}[Classwise centralizer trace retraction]\label{th:2}
+Suppose $M$ is an $R[G\times T]$-lattice projective on restriction to $G$. Choose $g\in G$ with $g^p=1$, allowing $g=1$. Put
+\[
+C=C_G(g),\qquad H=C\times T,\qquad Q=\langle(g,\tau)\rangle\le Z(H).
+\]
+Split $M|_H$ into indecomposable summands. Let $N_g$ be the sum of the summands nonprojective on $Q$, and let $P_g$ be the sum of the rest. Denote the inclusion and projection for $N_g$ by $i_g,\pi_g$. Set $L_g=N_g^C$, $F=M^G$. The maps $A_g:L_g\to F$ and $B_g:F\to L_g$ defined by
+\[
+A_g(v)=\sum_{aC\in G/C} a\,i_g(v),\qquad
+ B_g(w)=\pi_g(w)
+\]
+are $RT$-linear. For $g,g'$ with $g^p=(g')^p=1$ they satisfy
+\begin{equation}\label{eq:1}
+[B_g A_g]=[1_{L_g}],\qquad
+ [B_{g'}A_g]=0\quad\text{if }g'\notin g^G.
+\end{equation}
+For $x\in T$ of order divisible by $p$,
+\begin{equation}\label{eq:2}
+\sum_{\substack{s\in C\\ Q\le\langle(s,x)\rangle}}\chi_M(s,x)
+     = |C|\tr(x\mid L_g).
+\end{equation}
+In particular, for $n=p$ and $x=t$ this says
+\begin{equation}\label{eq:3}
+\boxed{\displaystyle
+ \sum_{\substack{c\in C\\p\nmid |c|}}\chi_M(cg,t)
+       = |C|\tr(t\mid L_g).}
+\end{equation}
+If $F\simeq R$ with trivial action, $L_g$ is projective or is a direct sum of one trivial copy of $R$ and a projective. The trace $\tr(x\mid L_g)$ in \eqref{eq:2} is therefore either zero for every such $x$ or one for every such $x$. If $T$ is a $p$-group, in this rank-one situation $L_g$ itself is $0$ or $R$.
+\end{theorem}
+
+For example, in $S_4$ the distinct double transpositions $(12)(34)$ and $(13)(24)$ commute. When one is carried to the other by conjugation, both diagonals survive in the intersection of the two centralizers times $T$. A proof using only subgroups missing a diagonal would leave exactly this kind of term in \eqref{eq:1}. Sections~\ref{sec:3}--\ref{sec:5} give the separation needed to dispose of it. Section~\ref{sec:6} proves Theorem~\ref{th:2}, and Section~\ref{sec:7} deduces Theorem~\ref{th:1}.
+
+\section{Traces and cyclic subgroups}\label{sec:2}
+
+For any prime $\ell$, $R_\ell=\mathbb Z_\ell$ is the inverse limit of the rings $\mathbb Z/\ell^b\mathbb Z$. A nonzero element has a first nonzero digit and hence is a power of $\ell$ times a unit, since an element nonzero modulo $\ell$ has compatible inverses modulo all powers. This gives a complete characteristic-zero domain. A submodule of a finite free module is finite free. In a coordinate with nonzero projection choose a vector of smallest valuation in that coordinate, subtract its multiples to clear that coordinate, and induct on the remaining coordinates. Consequently exact sequences of lattices split over the coefficient ring by lifting a basis of the image. Projectivity over a group ring passes to subgroups by a coset basis. Maps out of projectives lift along surjections by extending to a free module, lifting basis images, and restricting to the summand.
+
+\setcounter{lemma}{2}
+\begin{lemma}[Cyclic trace]\label{th:3}
+Let $U=\langle v\rangle$ have order $d=\ell^b>1$. If $W$ is an $R_\ell U$-lattice projective over $U$, then it is free. Freeness already follows from projectivity on the order-$\ell$ subgroup. For $1\ne z\in U$ and an $R_\ell$-linear automorphism $b_0$ commuting with $U$ of order prime to $\ell$,
+\[
+\tr_W(z b_0)=0
+\]
+under either hypothesis.
+\end{lemma}
+
+\begin{proof} In $S=R_\ell U$ the ideal $I=(\ell,v-1)$ has residue field $\mathbb F_\ell$ and $I^d\subset\ell S$, since $(v-1)^d=0$ modulo $\ell$. Elements with nonzero residue are units by a geometric series after scaling. If a finitely generated $S$-module $B$ satisfies $B=IB$, its column of generators $w$ satisfies $w=Aw$ for a matrix $A$ with entries in $I$. Subtracting from the identity gives a matrix with unit determinant annihilating the column. Thus $B=0$. Lift a basis of $W/IW$. The resulting map $S^{\dim_{\mathbb F_\ell}(W/IW)}\to W$ is surjective by this argument applied to the cokernel. When $W$ is projective it splits. Reducing the split sum modulo $I$ gives zero for the reduction of the kernel, so the kernel is zero as well.
+
+Now assume freeness on the order-$\ell$ subgroup, by the preceding paragraph applied there. On $\bar W=W/\ell W$, put $J=v-1$. Then $J^d=0$, and the norm of the subgroup is
+\[
+\sum_{i=0}^{\ell-1}v^{i d/\ell}
+       =(v^{d/\ell}-1)^{\ell-1}=J^{d-d/\ell}.
+\]
+Its rank is $\dim(\bar W)/\ell$, since each regular subgroup block contributes one. On a nilpotent chain of length $r\le d$ its rank is $\max(0,r-d+d/\ell)\le r/\ell$, strictly smaller for $0<r<d$. For completeness, such a chain decomposition follows by choosing $w$ of maximal length $r$ and a functional $\lambda$ taking value one on $J^{r-1}w$ and zero on the earlier chain vectors. Those vectors are independent by applying powers of $J$. The projection
+\[
+y\longmapsto\sum_{i=0}^{r-1}\lambda(J^{r-1-i}y)J^i w
+\]
+commutes with $J$ since $J^r=0$. Continue on its kernel. Equality of the total ranks forces every chain to have length $d$. Each initial vector generates a regular block, as the powers of $v=1+J$ and those of $J$ are related by a triangular basis change. Lifting these generators gives a map from a free $S$-module of the same $R_\ell$-rank, invertible modulo $\ell$ and therefore invertible by its determinant. This is the cyclic lifting argument in \cite[Lemma~3.1]{Li}.
+
+Finally write the matrix of $b_0$ in an $S$-basis as $B$, and its entrywise augmentation as a constant matrix $B_0$. For $m=|b_0|$, both $m$th powers are the identity. Then
+\[
+D=m^{-1}\sum_{j=0}^{m-1} B^j B_0^{-j}
+\]
+is the identity modulo $I$, is invertible by its determinant, and satisfies $BD=DB_0$ by reindexing. This change of basis commutes with $z$. For a constant matrix the trace of its product with $z$ vanishes since translation by $z$ on $U$ has no fixed basis vector.
+\end{proof}
+
+\begin{corollary}[Support]\label{th:4}
+For a torsion unit $w\in\mathbb ZG$ of order $d$, $\varepsilon_s(w)=0$ unless $|s|\mid d$. If $w$ is normalized and $d>1$, its identity coefficient vanishes.
+\end{corollary}
+
+\begin{proof} Write $\mathcal L_s,\mathcal R_w$ for left and right multiplication. In the group basis the coefficient of $h$ in $shw$ is $w_{h^{-1}s^{-1}h}$. Each conjugate occurs $|C_G(s)|$ times, so
+\begin{equation}\label{eq:4}
+\tr(\mathcal L_s\mathcal R_w)
+             =|C_G(s)|\,\varepsilon_{s^{-1}}(w).
+\end{equation}
+If the $\ell$-part of $|s|$ exceeds that of $d$, consider $(s,x)$ in $G\times\langle x\rangle$, with $|x|=d$ and $x$ acting by right $w$ on $R_\ell G$. Its cyclic subgroup has its order-$\ell$ subgroup in $G\times1$. Indeed the power by the order of $(s,x)$ divided by $\ell$ kills $x$ and leaves an element of order $\ell$ in the first coordinate. The latter acts freely on the group basis. Split the generator into its commuting $\ell$-part and prime-to-$\ell$ part by taking powers with exponents $(1,0)$ and $(0,1)$ modulo the two coprime parts of its order. Lemma~\ref{th:3} for the cyclic $\ell$-part kills \eqref{eq:4}. Cancellation is in a characteristic-zero domain. Inversion permutes the classes, giving the assertion.
+
+For the identity coefficient, the complex matrix of $\mathcal R_w$ is diagonalizable with eigenvalues of absolute value one, since its annihilating polynomial $X^d-1$ has distinct roots. Indeed the interpolation polynomials which are one at one root and zero at the others give projections onto the respective eigenspaces summing to the identity. The trace of $\mathcal R_w$ is $|G|w_1$. If $w_1$ is a nonzero integer, equality in the absolute trace bound forces all eigenvalues to be the same sign $1$ or $-1$. The matrix is scalar, so evaluating at $1$ gives $w=\pm1$. Normalization and $d>1$ exclude both.
+\end{proof}
+
+\section{Comparing exact sequences}\label{sec:3}
+
+Fix a finite group $H$ with a homomorphism $\rho:H\to T$. Use its restriction on every subgroup. The lattices $X$ used for comparison are projective on $\ker\rho$. This property passes to restrictions and summands. The map $\rho$ need not be onto.
+
+The comparison below assigns to each even exact sequence an endomorphism modulo projectives. Naturality in the lattice will allow us to test a map between two lattices by applying the same sequence to both.
+
+A sum of maps through projectives factors through their direct sum. Precomposition and postcomposition preserve such factorizations. Thus stable classes form an additive category with associative composition. The stable identity of $X$ is zero precisely when $X$ is projective, since a factorization of its identity exhibits a summand. Restriction preserves stable classes. The stable endomorphism ring $\underline{\operatorname{End}}_H(X)$ is finite. Indeed the ordinary equivariant endomorphisms form a finite free $R$-submodule of a matrix module, and $|H|1_X$ factors through the free $RH$-module $RH\otimes_R X$ with action on the first factor by
+\[
+x\longmapsto\sum_{h\in H}h\otimes h^{-1}x,\qquad
+ h\otimes x\longmapsto hx .
+\]
+Both maps commute with $H$ by reindexing. Hence the quotient is killed by $|H|$ and is finite. In particular $p$ kills all stable maps over a group of order $p$.
+
+Elsewhere tensor products are over $R$ with diagonal action. Tensoring a projective with a lattice preserves projectivity, since $h\otimes x\mapsto h\otimes h^{-1}x$ changes the diagonal action on $RH\otimes X$ to action on the first factor. All tensorings of exact sequences below stay exact by splitting over $R$.
+
+Consider a sequence with trivial end modules, of positive even length $d$,
+\begin{equation}\label{eq:5}
+0\longrightarrow R\xrightarrow{j_A} A_d\xrightarrow{\partial_d}
+ \cdots \longrightarrow A_1\xrightarrow{\partial_1} A_0=R
+ \longrightarrow 0.
+\end{equation}
+We require exactness and count only the $d$ middle terms. The reference sequence $P(d)$ is the splice of $d/2$ copies of
+\[
+0\longrightarrow R\xrightarrow{1\mapsto\sum_{a\in T}a}
+ RT\xrightarrow{\,t-1\,}RT\xrightarrow{\mathrm{aug}}R
+ \longrightarrow 0,
+\]
+pulled back along $\rho$. Exactness follows by taking successive coefficient differences around the cycle. The joins are augmentation followed by the norm injection. After tensoring with $X$, all the middle terms of $P(d)$ are projective over $H$. Each $H$-orbit on $T$ has stabilizer $D=\ker\rho$, and
+\[
+RH\otimes_{RD} X \ \simeq\ R[H/D]\otimes_R X,\qquad
+ h\otimes x\mapsto hD\otimes hx,\quad
+ hD\otimes y\mapsto h\otimes h^{-1}y .
+\]
+The tensor relation over $D$ gives well-defined inverse maps. The left side is projective by inducing a split free summand. This works also for trivial $\rho$.
+
+Compare $P(d)\otimes X$ to $A\otimes X$ by a chain map starting at the right with $1_X$. In positive degree $i$ the preceding map composed with the source differential lands in the image of the target differential by exactness. Lift there using projectivity of the source term. The last lift takes the left kernel into the left kernel and so gives an actual endomorphism of $X$. Denote its stable class by $a_X(A)$.
+
+\begin{lemma}[Comparison rules]\label{th:5}
+This class is well defined, respects restriction, and satisfies
+\begin{equation}\label{eq:6}
+[f]a_X(A)=a_Y(A)[f]
+\end{equation}
+for each equivariant $f:X\to Y$ with both lattices projective on $\ker\rho$. A map of sequences inducing the identity at both ends preserves the class. The periodic sequence gives $1$. An equivariant section of $\partial_1$ gives zero. Projectivity of all positive-degree terms of $A$ gives an invertible class. Splicing $B$ on the left of $A$ gives $a_X(B)a_X(A)$. For two sequences of the same length their difference of classes is realized by a single sequence of that length for every $X$.
+\end{lemma}
+
+\begin{proof} For two comparisons with common right map, write $b_i$ for the difference, $U_i$ for the projective source terms and $V_i$ for the target terms. We allow different end lattices $X,Y$ for source and target. Here $b_0=0$. With $s_0=0$, lift $b_i-s_{i-1}\partial_i^U$ through $\partial_{i+1}^V$ to $s_i:U_i\to V_{i+1}$ for $1\le i<d$. The chain equation and the preceding lift make this possible. At the last term
+\[
+b_d-s_{d-1}\partial_d^U=j_V r,\qquad r:U_d\to Y.
+\]
+Precomposing with $j_U$ shows that the difference on the left is $rj_U$, through the projective $U_d$. Applying this to $1\otimes f$ before or after comparison proves \eqref{eq:6}. Restriction retains the same reference sequence and projective source terms. Composing with a map identical on the ends preserves the left map.
+
+The identity comparison handles $P(d)$. For a section at the bottom use the source augmentation followed by the section, tensored with $X$, and zero in higher degrees. When the target middle terms are projective after tensoring, reverse the comparison and apply the same uniqueness calculation to both composites. For a splice, finish the right comparison first. Use its actual left map $f$ to start the next comparison by applying $1\otimes f$ on the left portion of the periodic source. This gives the stated product.
+
+For subtraction take the direct sum of the sequences, replacing degree one by the pairs with equal bottom image and mapping to that common value. In degree $d$ quotient by the diagonal $(j_A(r),j_B(r))$. The bottom kernel is the sum of the old kernels and the top kernel is $R^2/\Delta R\simeq R$ by $(a,b)\mapsto a-b$. All intervening images are unchanged inside the indicated terms. This also checks $d=2$, when the differential goes straight from the quotient to the submodule. The diagonal splits over $R$, so all terms are lattices. Paired comparisons land in the new degree one and descend to the new degree $d$ after tensoring, inducing the difference on the left.
+\end{proof}
+
+\section{Products and tensor induction}\label{sec:4}
+
+The next step lets us use an endomorphism of an indecomposable $H$-lattice even if its restriction to a subgroup $K$ decomposes.
+
+A comparison class on $K$ need not be the restriction of an endomorphism over $H$. Tensor induction, in the spirit of the multiplicative transfer of Evens \cite{Evens}, produces an $H$-sequence whose restriction contains the original class as a commuting factor. We give the construction with the signs needed for this assertion.
+
+Delete the left $R$ in \eqref{eq:5} to form $A^\circ$ in degrees $0,\ldots,d$. Its only homology is the line on $z_A=j_A(1)$ in degree $d$. Tensor complexes with differential
+\[
+\partial(a\otimes b)=\partial a\otimes b+(-1)^i a\otimes\partial b
+ \quad(a\text{ of degree }i).
+\]
+Over $R$, choose sections onto the free differential images. This splits each complex into its homology line and two-term identity complexes. Tensoring an identity complex with any complex is contractible by the inverse in the upward direction on the pair, zero elsewhere, tensored with the identity. The cross terms in $\partial s+s\partial$ cancel. The graded interchange on degrees $i,j$ has sign $(-1)^{ij}$ and commutes with the differential by substitution, so the same applies at any factor. Thus only the tensor of the top cycles remains in homology. Reinsert that line whenever its group action is trivial.
+
+For even lengths $d,e$ the tensor of $A^\circ,B^\circ$ represents the splice with $B$ on the left. In degrees $0,\ldots,d$ send $a\mapsto a\otimes 1$ with $1\in B_0$. In degrees $d+j$ for $1\le j\le e$ send $b\mapsto z_A\otimes b$. At the join, for $b\in B_1$,
+\[
+\partial(z_A\otimes b)=(-1)^d z_A\otimes\partial_1^B b
+      = j_A(\partial_1^B b)\otimes 1 .
+\]
+The map is the identity in degree zero and sends the top generator to $z_A\otimes z_B$, so it preserves both ends. Graded interchange also preserves the top generator since $de$ is even. Lemma~\ref{th:5} therefore identifies the tensor class with the product in either order.
+
+For $K\le H$ take a $K$-sequence $A$ of length $d$ and choose ordered representatives $r$ of the left cosets $H/K$, starting at $1$. Tensor copies of $A^\circ$ indexed by them. For $h\in H$ write $hr=r'k$ with $k\in K$. Send the factor at $r$ to the factor at $r'$ using $k$, with the graded interchange signs. This is a chain action. Successive coset multipliers multiply in the order of the two actions, and the sign counts modulo two the products of degrees for reversed pairs, hence composes under permutations. Both the bottom and the tensor of the top cycles are fixed, the latter because $d$ is even. Inserting it gives an $H$-sequence $B$ of length $d[H:K]$.
+
+On restriction to $K$ the first coset is fixed and the rest form a $K$-set. The other tensor factors together give a second $K$-sequence, with identity class for an empty complement. On a central $Q\le K$ of $H$, every coset is fixed and $r^{-1}qr=q$ for each $q\in Q$. The two product calculations give
+\begin{equation}\label{eq:7}
+a_X(B)|_K=ab=ba,\qquad
+ a_X(B)|_Q=(a|_Q)^{[H:K]},\qquad a=a_{X|_K}(A),
+\end{equation}
+where $b$ is the complementary class. No division by the index occurs.
+
+\section{Separation of central subgroups of order \texorpdfstring{$p$}{p}}\label{sec:5}
+
+Let $X$ be an indecomposable $RH$-lattice projective on $\ker\rho$, and let $Q\le Z(H)$ have order $p$ with $X|_Q$ nonprojective. Then $Q$ maps injectively to $T$, since otherwise it is in the kernel.
+
+\begin{lemma}[Detection on a central subgroup]\label{th:6}
+An $H$-endomorphism $f$ of $X$ which is stably invertible on $Q$ is an automorphism. For $Q\le K\le H$ and a $K$-sequence $A$ as in \eqref{eq:5}, let $a=a_{X|_K}(A)$. Then
+\begin{equation}\label{eq:8}
+\begin{aligned}
+ a|_Q \text{ invertible stably }&\ \Longrightarrow\ a\text{ invertible stably over }K,\\
+ a|_Q=0\text{ stably }&\ \Longrightarrow\ a\text{ nilpotent in }\underline{\operatorname{End}}_K(X|_K).
+ \end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof} Modulo each $p^b$ the powers of $f$ are eventually periodic in a finite ring. The powers with exponents $j!$ are eventually constant there, and squaring does not change this eventual value. Their compatible limit is an equivariant idempotent. Its image and kernel split $X$, so it is zero or one. A zero limit would give $f^m=pv$ for some $m$ and equivariant $v$, by dividing the entries and using torsion-freeness. Thus $f^m|_Q$ is stably zero. No power of a unit in the nonzero stable endomorphism ring on $Q$ can vanish. A limit of one makes $f$ invertible modulo $p$, hence over $R$ by its determinant. Its inverse commutes with $H$.
+
+For the first implication in \eqref{eq:8}, use $B$ from \eqref{eq:7}. Its actual comparison endomorphism of the original $X$ is stably invertible on $Q$, hence invertible on $H$. Its stable restriction $ab=ba$ to $K$ is a unit. Thus $b(ab)^{-1}$ and $(ba)^{-1}b$ are right and left inverses of $a$, respectively. Indecomposability on $K$ was never assumed.
+
+For the second implication, realize $1-a^m$ for every positive $m$ by subtracting the $m$-fold splice from the periodic sequence of the same length. Its restriction is a unit on $Q$, so the first implication makes it a unit on $K$. In the finite stable ring, take $m$ beyond the preperiod of the powers of $a$ and divisible by their period. Then $a^{2m}=a^m$, so $(1-a^m)a^m=0$ forces $a^m=0$.
+\end{proof}
+
+To apply \eqref{eq:8} to two distinct subgroups we need one sequence with opposite behaviour on them. The vertices of a coset space provide a fixed point for one subgroup and free orbits for the other.
+
+\begin{lemma}[A separating sequence]\label{th:7}
+For a finite group $E$, a central subgroup $W$ of order $p$ and a subgroup $J$ with $J\cap W=1$, there is an even sequence \eqref{eq:5} over $E$ whose positive-degree terms are free on $W$ and whose bottom differential has a section over $J$.
+\end{lemma}
+
+\begin{proof} On $S=E/J$, $W$ acts freely, because $w$ fixing $hJ$ gives $w=h^{-1}wh\in J$. The group $E$ permutes the $W$-orbits. For each orbit $O$ use
+\[
+A_i(O)=\bigwedge^i R[O]\quad (0\le i\le p-1)
+\]
+with differential deleting the $j$th vertex in a wedge with sign $(-1)^{j-1}$ and summing. Deleting a pair in opposite orders gives zero in the square. Including degree $p$ would give a contraction by wedging a chosen vertex on the left, since $\partial(v\wedge y)=y-v\wedge\partial y$. Removing degree $p$ leaves just a top homology line generated by the boundary of the full wedge. Its generator changes by the orientation sign under vertex bijections. In each positive degree the translates of any nonempty proper subset under $W$ are distinct, since a nonidentity element cycles the $p$ vertices. Translating an oriented wedge from each such orbit gives a free basis over $RW$.
+
+Tensor the complexes for all orbits, with the graded signs for permutations, then take the tensor square of that whole complex with diagonal action. The top line before squaring carries signs from the orientations and the permutation of factors. Its square is trivial. The length $2(p-1)|S|/p$ is positive and even, and the homology calculation in Section~\ref{sec:4} gives the sequence. This squaring also handles $p=2$, when interchanging the two vertices negates a single top generator. Each positive-degree summand has a free positive-degree factor on $W$ and $W$ preserves each orbit, giving freeness by the change of action in Section~\ref{sec:3}. The vertex $J$ in the first copy gives a $J$-fixed vector in degree one with boundary $1$.
+\end{proof}
+
+\begin{lemma}[Two restrictions]\label{th:8}
+In the situation of Lemma~\ref{th:6},
+\begin{equation}\label{eq:9}
+J\le H,\quad Q\nleq J \quad\Longrightarrow\quad X|_J
+             \text{ is projective over }RJ.
+\end{equation}
+Suppose $H,H'$ lie in a common group with a homomorphism to $T$ inducing both maps. Let $X,Q$ and $Y,Q'$ satisfy the preceding hypotheses over $H,H'$, respectively. If $Q\ne Q'$ and $K=H\cap H'$, every $RK$-map $Y|_K\to X|_K$ factors through a projective $RK$-lattice.
+\end{lemma}
+
+\begin{proof} In \eqref{eq:9}, $Q\cap J=1$ by primality. Apply Lemma~\ref{th:7} with $E=H,W=Q$. By Lemmas 5 and 6 the comparison is an actual automorphism over $H$ and stably zero on $J$. Restrict its inverse to see that the identity on $J$ is stably zero.
+
+If either $Q$ or $Q'$ is missing from $K$, \eqref{eq:9} gives a projective source or target. Otherwise both are central in $K$. Use Lemma~\ref{th:7} with $E=K,W=Q',J=Q$. Its comparison $a_Y$ on $Y|_K$ is a stable unit by freeness on $Q'$ and \eqref{eq:8} for $H'$. Its comparison $a_X$ on $X|_K$ is nilpotent by the section on $Q$ and \eqref{eq:8} for $H$. Both use exactly the same periodic sequence on $K$. For any such $f$, \eqref{eq:6} gives $[f]a_Y^m=a_X^m[f]$. Take $m$ annihilating $a_X$ and multiply by the inverse on the right. This proves $[f]=0$.
+\end{proof}
+
+\section{Transfer to the global fixed space}\label{sec:6}
+
+\begin{proof}[Proof of Theorem~\ref{th:2}] The decomposition exists by successively splitting nontrivial direct sums, which decreases ranks. Restriction to $C$ preserves projectivity, so all the summands are projective on the kernel of $H\to T$. The summands of $N_g$ meet the hypotheses of Lemma~\ref{th:8}. Only projectivity on $Q$ is assumed for $P_g$ beyond the restriction to $C$.
+
+\par\smallskip\noindent\textit{The two transfers.} In $A_g$, replacing a representative $a$ by $ac$ has no effect because $i_g(v)$ is $C$-fixed. Left multiplication permutes the cosets, giving a $G$-fixed sum. In $B_g$, every $G$-fixed vector is $C$-fixed and $\pi_g$ is $C$-equivariant. All operations commute with $T$.
+
+Take a second target $g'$ with $C'=C_G(g')$, $Q'=\langle(g',\tau)\rangle$. Use representatives $h$ of $C'\backslash G/C$, taking $1$ for the identity double coset when $g'=g$. Write $D=C'\cap hCh^{-1}$ and $K=D\times T$. Inside $C'hC$ the left cosets of $C$ are $bhC$ for $bD\in C'/D$, since
+\[
+b_1hC=b_2hC\quad\Longleftrightarrow\quad b_2^{-1}b_1\in D .
+\]
+Consequently the actual contribution to $B_{g'}A_g$ is
+\begin{equation}\label{eq:10}
+v\longmapsto\sum_{bD\in C'/D} b\,\pi_{g'}(h i_g(v)).
+\end{equation}
+For $g'=g,h=1$ this is $\pi_g i_g(v)=v$ once.
+
+Transport $N_g$ to $\,{}^hN_g$ by letting $(d,x)$ act as $(h^{-1}dh,x)$ on the underlying vectors. The map $w\mapsto\pi_{g'}(h i_g(w))$ is $K$-linear on this transported source, since $h(h^{-1}dh)=dh$ and $T$ commutes with $h$. The source summands are indecomposable over $hCh^{-1}\times T$ and nonprojective on $\,{}^hQ$. The transported subgroup coincides with $Q'$ exactly when $hgh^{-1}=g'$, by the unique element above $\tau$ in each order-$p$ subgroup. For $g'=g$ this happens precisely for $h\in C$. For nonconjugate $g,g'$ it never happens.
+
+Suppose now that $g=g'$ or that $g$ and $g'$ are nonconjugate. Apart from the identity term just computed when $g=g'$, Lemma~\ref{th:8} applied to each pair of summands gives a factorization $\beta\alpha$ of the transported map through a projective $RK$-lattice $U$, using a finite direct sum. Then \eqref{eq:10} is exactly
+\[
+L_g\hookrightarrow({}^hN_g)^D
+   \xrightarrow{\alpha^D} U^D
+   \xrightarrow{\beta^D} N_{g'}^D
+   \xrightarrow{\operatorname{Tr}_D^{C'}} L_{g'} .
+\]
+The first arrow uses $h^{-1}Dh\le C$, and the last sums over $bD\in C'/D$. Taking fixed vectors preserves composites and split sums. For the regular lattice,
+\[
+(R[D\times T])^D
+   =\left(\sum_{d\in D}d\right)RT \ \simeq\ RT.
+\]
+The isomorphism from $RT$ multiplies by the indicated sum. Its inverse reads off the coefficients at $(1,x)$ for $x\in T$, because each $D$-orbit has constant coefficients. No division by $|D|$ occurs. Thus $U^D$ is $RT$-projective even if $p\mid |D|$. All arrows commute with $T$. This proves \eqref{eq:1}. In particular $B_gA_g$ is literally the identity plus the other terms \eqref{eq:10}. If $C=G$ the sum of those other terms is empty.
+
+\par\smallskip\noindent\textit{The trace formula.} For $s\in C$ put $J=\langle(s,x)\rangle$. If $Q\le J$, it is the order-$p$ subgroup of $J$. Lemma~\ref{th:3} on the cyclic $p$-part of $J$, with the prime-to-$p$ part as commuting operator, gives $\chi_{P_g}(s,x)=0$. If $Q\nleq J$, \eqref{eq:9} gives projectivity of $N_g$ on $J$, and the same lemma gives $\chi_{N_g}(s,x)=0$ since $p\mid |x|$. Hence the sum on the left of \eqref{eq:2} is $\sum_{s\in C}\chi_{N_g}(s,x)$. Over the fraction field $\mathbb Q_p$, $|C|^{-1}\sum_{s\in C}s$ is the projector onto the span of $N_g^C$. It fixes invariants, its image is fixed, and any invariant over the field can be scaled into the lattice. This projector commutes with $x$. Taking the trace gives \eqref{eq:2}.
+
+For $n=p$, $x=t$, write $s=cg$ in $C$. Then $(cg,t)^k=(g,t)$ requires $k\equiv1\bmod p$ and $c^k=1$. These conditions are soluble exactly for $p\nmid |c|$, by coprimality. This gives \eqref{eq:3}, including the case $c=g^{-1}$ in the excluded set when $|g|=p$.
+
+\par\smallskip\noindent\textit{The rank-one assertion.} Identify $F$ with the trivial $RT$-module $R$. Ordinary endomorphisms are scalars. In a free module the fixed vectors have each coordinate a multiple of $\sum_{x\in T}x$. Every equivariant map to $R$ takes each such coordinate to a multiple of $n$. Conversely the norm injection followed by augmentation gives $n$. A factorization through a projective extends through a finite free module by inclusion and projection. Thus
+\[
+\underline{\operatorname{End}}_T(R)=R/nR,
+\]
+which is $R/pR$ for $n=p$. Its only idempotents are zero and one since one of a scalar and its complement is a unit modulo $p$, hence modulo $nR$.
+
+Suppress $g$ in $A,B,L$. Equation \eqref{eq:1} makes $[AB]$ idempotent. If it is zero, the equality
+\[
+[1_L]=[BA]^2=[B][AB][A]=0
+\]
+gives a projective lattice. If it is one, $AB=\lambda\,1_R$ for $\lambda\equiv1\bmod nR$, an actual unit of $R$. Then $S=B\lambda^{-1}$ is a section of $A$, and $L=S(R)\oplus K_0$ for $K_0=\ker A$. For its inclusion $j$ and projection $r=1_L-SA$ with codomain $K_0$,
+\[
+r(1_L-BA)j=1_{K_0}.
+\]
+The middle map factors through a projective by \eqref{eq:1}, so $K_0$ is projective. On any $RT$-projective, the trace of $x$ of order divisible by $p$ is zero by restriction to its cyclic $p$-part and Lemma~\ref{th:3}. This proves the trace assertion from actual direct sums. One cannot take ordinary traces modulo arbitrary projective factorizations. For instance $n1_R$ factors through $RT$ and has trace $n$.
+
+\par\smallskip\noindent\textit{When $T$ is a $p$-group.} In fact $L_g$ cannot contain a nonzero free $RT$-summand. Suppose it did and take the norm of a free generator in such a summand. This gives an $H$-fixed vector $z$ primitive in $L_g$ (outside $pL_g$), hence primitive in $N_g$, since $N_g^C$ is saturated by torsion-freeness. For any $RC$-projective $V$, $V^C=(\sum_{c\in C}c)V$ by checking a free module and projecting onto the summand. Writing the norm over $H$ as the product of the norms over $T$ and $C$ gives $z=(\sum_{h\in H}h)v$ for some $v\in N_g$. At least one indecomposable component $X$ has primitive component $z_X=(\sum_{h\in H}h)v_X$. Choose an $R$-linear functional $\lambda_0$ on $X$ with $\lambda_0(z_X)=1$, using a unit coordinate. The equivariant endomorphism
+\[
+y\longmapsto\sum_{h\in H}\lambda_0(h^{-1}y)\, h v_X
+\]
+factors through $RH$ by using the displayed coefficients in the group basis and then sending $h$ to $h v_X$. It fixes $z_X$. Its factorial limit from Lemma~\ref{th:6} fixes $z_X$ as well, so the limit is one. Hence this endomorphism is invertible, forcing projectivity on $H$ and on $Q$, a contradiction. Lemma~\ref{th:3} makes every $RT$-projective free in the present case. This proves the last assertion of Theorem~\ref{th:2}.
+\end{proof}
+
+\section{From partial augmentations to rational conjugacy}\label{sec:7}
+
+\begin{proof}[Proof of Theorem~\ref{th:1}] Use $n=p$, $M=RG$, and $(s,t^j)m=smu^j$. Right powers commute and the action is well defined. Left translation acts transitively and freely on the group basis. Consequently
+\[
+F=R\Omega_G,\qquad \Omega_G=\sum_{h\in G}h,\qquad
+ \Omega_G u=\aug(u)\Omega_G=\Omega_G .
+\]
+The map $R\to F$ sends $1$ to $\Omega_G$, with inverse given by the coefficient at $1$. This is a free trivial line even if $p\mid |G|$. Its augmentation is multiplication by $|G|$, which need not be invertible.
+
+Corollary~\ref{th:4} leaves only the classes of order $p$. In particular, for $|s|=p^b$, $b\ge2$, the power $(s,t)^{p^{b-1}}=(s^{p^{b-1}},1)$ generates the order-$p$ subgroup, including $(s^2,1)$ when $p=2,b=2$. This uses the order in the acting group and only the left regular action on the subgroup.
+
+For $|g|=p$ and $c\in C_G(g)$ of order prime to $p$, the elements $c,g$ commute and their subgroups intersect trivially. Thus $|cg|=p|c|$. For $c\ne1$ a prime other than $p$ divides that order and Corollary~\ref{th:4} kills the term in \eqref{eq:3} by \eqref{eq:4}. The remaining equality is
+\[
+|C_G(g)|\varepsilon_{g^{-1}}(u)
+       = |C_G(g)|\tr(t\mid L_g).
+\]
+Cancel the nonzero integer in $R$ before any reduction. Theorem~\ref{th:2} gives $\varepsilon_{g^{-1}}(u)\in\{0,1\}$. Inversion permutes the order-$p$ classes, and the partial augmentations sum to one. Thus exactly one class $a^G$ has value one. The same reasoning applies to each nonidentity power of $u$.
+
+\par\smallskip\noindent\textit{Compatibility of the classes.} For any prime $r$, any $w\in\mathbb ZG$ and any class $K$,
+\begin{equation}\label{eq:11}
+\varepsilon_K(w^r)\equiv
+       \sum_{S:\ S^r=K}\varepsilon_S(w)\pmod r,
+\end{equation}
+where $S^r$ denotes the class of the $r$th power of a representative. Rotate the $r$ factors in the products lying in $K$. The product changes by conjugation, the coefficient product is unchanged, and all orbits except constant tuples have length $r$. The latter tuples contribute $w_h^r\equiv w_h\bmod r$ by the binomial theorem. If $w$ is a nonidentity power of $u$ with selected class $b^G$ and $r\ne p$, \eqref{eq:11} gives value one modulo $r$ for $(b^r)^G$ in $w^r$. The only possible values are zero and one, so the value is one. Factor each $1\le j<p$ into primes to obtain $(a^j)^G$ for $u^j$. The case $j=0$ is immediate and periodicity handles every integer.
+
+\par\smallskip\noindent\textit{An intertwiner over $\mathbb Q$.} On $\mathbb QG$ consider the two representations of $G\times T$ with the usual left action and right actions by $u$ and $a$, respectively. By \eqref{eq:4} and the compatibility just proved their traces agree at every group element.
+
+Here is the linear algebra justifying the passage to an isomorphism. For any finite group $E$, every invariant subspace of a finite-dimensional rational representation has an invariant complement. Average a linear projection onto it over conjugation by $E$. The average maps into the subspace and fixes it, so its kernel is the desired complement. Repeated splitting decomposes a representation into irreducibles. For an irreducible $V$ and a representation $W$, averaging $f\mapsto h f h^{-1}$ on $\operatorname{Hom}_{\mathbb Q}(V,W)$ projects onto the equivariant maps. Taking the trace in matrix units yields
+\[
+\dim_{\mathbb Q}\operatorname{Hom}_E(V,W)
+   =\frac1{|E|}\sum_{h\in E}\chi_W(h)\chi_V(h^{-1}).
+\]
+Indeed the trace of $f\mapsto AfB$ is $\tr(A)\tr(B)$. A nonzero map between irreducibles is an isomorphism by its kernel and image. The left side therefore equals the multiplicity of $V$ times the positive integer $\dim_{\mathbb Q}\operatorname{End}_E(V)$. Equal trace functions give identical multiplicities and an isomorphism over $\mathbb Q$.
+
+Apply this to the two representations, from the $u$-action to the $a$-action. An intertwiner commuting with left $G$ is right multiplication by its value $X$ at $1$, by linearity. Its inverse is likewise right multiplication, so $X$ is a unit. Intertwining $t$ at $1$ yields $uX=Xa$.
+\end{proof}
+
+\section{Power-map fibres and the limits of the trace identity}\label{sec:8}
+
+Throughout, $G$ is finite, $u\in V(\mathbb ZG)$ has order $n$, and $S$ ranges over conjugacy classes. For $k\ge1$, $S^k$ is the class of the $k$th power of a representative. Write
+\[
+s_d(w)=\sum_{\substack{s\in G\\ |s|=d}}w_s
+\]
+for the sum of the coefficients at elements of order $d$.
+
+\begin{proposition}[Power-map fibre identity]\label{prop:3}
+If $p\mid n$ and $m=n/p$, then for every class $K$,
+\begin{equation}\label{eq:12}
+\boxed{\displaystyle
+       \sum_{S:\ S^m=K}\varepsilon_S(u)=\varepsilon_K(u^m).}
+\end{equation}
+In particular the left side is one at a single order-$p$ class and zero elsewhere. The assertion applies afresh to every power of $u$, using its own order.
+\end{proposition}
+
+\begin{proof} Take $T=C_n$ with generator $t$, let $\tau=t^m$ and give $M=\mathbb Z_pG$ the right $u$-action of $t$. Its global fixed line is trivial as in Section~\ref{sec:7}. Only classes of order dividing $n$ contribute by Corollary~\ref{th:4}. Hence it suffices to consider $K=(g^{-1})^G$ with $g^p=1$. Put $C=C_G(g)$ and $Q=\langle(g,\tau)\rangle$.
+
+In \eqref{eq:2} at $x=t$, a term with $|s|\mid n$ is selected exactly when $s^m=g$. Indeed $(s,t)$ has order $n$ and the unique power above $\tau$ is $(s^m,\tau)$. Every such root centralizes $g$. In any $G$-class meeting this root set, its intersection with the set is a single $C$-orbit. A conjugator between two roots fixes their common $m$th power. Moreover $C_G(s)\le C$, so that orbit has $|C|/|C_G(s)|$ elements. By \eqref{eq:4} its contribution is $|C|\varepsilon_{s^{-1}}(u)$. This accounts for the inverse and all multiplicities. Thus the left side of \eqref{eq:12} equals $\tr(t\mid L_g)$ after cancellation.
+
+At $x=\tau$ only $s$ of order dividing $p$ can contribute, and the selection condition is now $s=g$. Equation \eqref{eq:2} gives $\varepsilon_{g^{-1}}(u^m)=\tr(\tau\mid L_g)$. The two traces agree by the actual rank-one splitting for the same $L_g$ in Theorem~\ref{th:2}. Theorem~\ref{th:1} applied to $u^m$ finishes the proof.
+\end{proof}
+
+In fact the other powers in \eqref{eq:2} yield the same equations on the corresponding rows. Let $x=t^j$ have order $d$ divisible by $p$ and put $k=j/\gcd(n,j)$. For a supported $s$ in the row of $u^j$, $(s,x)^{d/p}=(s^{d/p},\tau^k)$. Since $p\nmid k$, the selection condition is $s^{d/p}=g^k$, and $C_G(g^k)=C_G(g)$. The orbit count therefore uses \eqref{eq:12} for $u^j$ at the inverse class of $g^k$. The prime-order power is $(u^m)^k$, whose selected class is the $k$th power of that for $u^m$ by Theorem~\ref{th:1}. Thus reusing the same $L_g$ for all $j$ gives no additional scalar equation on these supported rows.
+
+The order-$p$ subgroup controls \eqref{eq:12} even for $p^2\mid n$. Section~\ref{sec:3} uses the periodic sequence of the entire $C_n$. Its positive terms after tensoring are projective because the kernel is the first group factor. Replacing the projection by $C_n\to C_p$ could enlarge the kernel and even kill $\tau$.
+
+\subsection{Sums over orders}
+Writing $p^a$ for the exact $p$-part of $n$, the supported $s$ have $s^m\ne1$ precisely when $p^a\mid |s|$. Summing \eqref{eq:12} gives
+\begin{equation}\label{eq:13}
+\sum_{\substack{d\mid n\\p^a\mid d}}s_d(u)=1,\qquad
+     \sum_{\substack{d\mid n\\p^a\nmid d}}s_d(u)=0.
+\end{equation}
+These are sums over orders of the kind in Li \cite[Theorem~B]{Li}. Equation \eqref{eq:12} retains the class of the prime-order power. If $n=p^a$, then $s_n(u)=1$, so $G$ has an element of order $n$.
+
+\subsection{Why prime-power rational conjugacy requires more}
+
+For $n=p^a$ with $a\ge2$, the map in \eqref{eq:12} takes several classes to one class in general. Even the fibre over the identity can contain nonidentity elements. Vanishing of the total on a fibre allows positive and negative partial augmentations there.
+
+\par\smallskip\noindent\textit{The subgroup of order $p$.} If $s$ and $t$ both have order $p^a$, the order-$p$ subgroup of $\langle(s,t)\rangle$ is generated by $(s^{p^{a-1}},t^{p^{a-1}})$, whose second coordinate is nontrivial. Freeness on the first group factor says nothing about freeness there. For $G=C_{p^a}=\langle s\rangle$ and $u=s^{-1}$ the diagonal acts trivially on every basis vector. In contrast, when $|u|=p$ and $|s|=p^a>p$, the second coordinate of the power is $1$. That is the support argument of Theorem~\ref{th:1}.
+
+\par\smallskip\noindent\textit{Failure of the full diagonal in $D_8$.} Let
+\[
+G=D_8=\langle r,h\mid r^4=h^2=1,\ hrh=r^{-1}\rangle,
+\]
+and take
+\[
+T=\langle t\rangle=C_4,\qquad u=r^{-1},\qquad R=\mathbb Z_2.
+\]
+Use $C=C_G(r)=\langle r\rangle$ and the proposed full diagonal $\Delta=\langle(r,t)\rangle$. Its distinct conjugate $\Delta'=\langle(r^{-1},t)\rangle$ shares the order-two subgroup $Q=\langle(r^2,t^2)\rangle$. In $M=RG$, $Q$ acts trivially since $r^2$ is central. Every nonzero summand of $M|_{C\times T}$ is nonprojective on $\Delta$, as restriction to $Q$ shows. Selecting all of them gives $N=M$. The two $C$-orbits give the basis $\Omega_C,\Omega_C h$ of $L=M^C$, both fixed by $T$, where $\Omega_C=\sum_{c\in C}c$. In these bases
+\[
+A=(1\ \ 1),\qquad B=(1\ \ 1)^{\mathsf t},\qquad
+ BA=\begin{pmatrix}1&1\\1&1\end{pmatrix},\qquad AB=2 .
+\]
+The stable endomorphism ring of the trivial line is $R/4R$. The off-diagonal ones survive, and $2^2-2\ne0\bmod4$. The trace on $L$ is two, whereas $\varepsilon_{r^{-1}}(u)=1$. This disproves the proposed full-diagonal replacement on an actual basis unit.
+
+The failure already appears in separation. On $RC$ the full diagonal acts trivially, but its restriction to $\Delta'$ is nonprojective because of $Q$. Thus \eqref{eq:9} fails with $\Delta$ in place of the prime-order subgroup. Both $RC$ and $RCh$ are indecomposable even over $RC$, as the regular module of the local cyclic group ring from Lemma~\ref{th:3}. Their stabilizer diagonals are $\Delta,\Delta'$. The map $RC\to RCh$ sending $1$ to $h+rhr^{-1}$ and extended $RC$-linearly commutes with $T$, since the image is fixed by $\Delta$. It cannot factor through an $R[C\times T]$-projective. Restricting to $Q$, both modules are trivial, so the entries of such a factorization would be divisible by two. The displayed vector has two distinct coefficients equal to one. Even selecting the graph of this map and projecting to $RC$ gives $BA=3$, different from one modulo four. Indeed the graph generator is $v=1+h+rhr^{-1}$, its fixed generator is $\Omega_C v=\Omega_C+2\Omega_C h$, and transfer multiplies the global norm by three.
+
+In Theorem~\ref{th:2} the chosen element is $r^2$, with centralizer $G$. The two roots fall under one order-two test. To see a collision of distinct classes, take $D_8\times\langle b\rangle$ with $|b|=2$. The classes of $r$ and $rb$ are noncentral, distinct and both square to $r^2$. The formal values $2,-1$ there and zero elsewhere give the correct sum one and the correct square class. Odd powers preserve both classes, and the lower rows can be taken to be the class of $r^2$ and the identity. These data pass \eqref{eq:12} and \eqref{eq:11}, but projection to the sign character with $b\mapsto-1$, $D_8\mapsto1$ would give the scalar three. They cannot represent a torsion unit. This example tests the information in the equations alone.
+
+\subsection{The order spectrum}
+
+The spectrum question asks whether each finite order in $V(\mathbb ZG)$ occurs in $G$. The converse always holds by the basis embedding. There are two further cases in which the available sums suffice, recovering Li \cite[Theorems~A and~C]{Li}.
+
+\begin{itemize}
+\item If $n=pq$ for distinct primes, support and the identity coefficient leave the orders $p,q,pq$. Equation \eqref{eq:13} gives $s_p+s_{pq}=s_q+s_{pq}=1$ and augmentation gives $s_p+s_q+s_{pq}=1$. Thus $s_{pq}=1$.
+\item If $n=p^a q$ for distinct primes $p,q$ and $a\ge1$, apply the preceding case to $u^{p^{a-1}}$. Iterating \eqref{eq:11} at $p$ gives
+\[
+1=s_{pq}(u^{p^{a-1}})\equiv
+     \sum_{\substack{d\mid n\\ d/\gcd(d,p^{a-1})=pq}}s_d(u)
+     =s_n(u)\pmod p .
+\]
+  Only $d=p^a q$ qualifies. Therefore an element of order $p^a q$ exists. The congruence need not by itself give an exact value for $s_n(u)$.
+
+\end{itemize}
+
+\subsection{Formal rows of order 30 in \texorpdfstring{$S_8$}{S8}}
+In $S_8$ take the class $K_d$ with one disjoint cycle of each prime length dividing $d$, all other points fixed, for each proper divisor $d$ of $30$. In particular $K_1$ is the identity. All proper divisors occur. There is no element of order $30$. A factor five requires a 5-cycle. The remaining three points cannot supply a factor six.
+
+By a power row we mean the vector of partial augmentations prescribed for a given power. For formal power rows indexed by $j\bmod30$ with $\gcd(j,30)>1$, take value one on $K_{30/\gcd(j,30)}$ and zero elsewhere. For $\gcd(j,30)=1$ use the following row with all unlisted entries zero.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Class & $K_2$ & $K_3$ & $K_5$ & $K_6$ & $K_{10}$ & $K_{15}$ \\
+\midrule
+Value & $2$ & $-3$ & $0$ & $1$ & $-2$ & $3$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The sum is one. The sums on classes carrying the primes $2,3,5$ are $2+1-2=1$, $-3+1+3=1$ and $0-2+3=1$. Thus \eqref{eq:12} holds classwise, including every zero class. The proper rows satisfy it by ordinary cycle powering. Coprime powers preserve the prescribed rows. Write $[K]$ for a unit mass at $K$, $v$ for the displayed row and $P_i$ for pushforward along the $i$th power map. Then
+\[
+\begin{aligned}
+P_2 v &= 2[K_1]-2[K_3]-2[K_5]+3[K_{15}],\\
+P_3 v &= -3[K_1]+3[K_2]+3[K_5]-2[K_{10}],\\
+P_5 v &= [K_6].
+\end{aligned}
+\]
+These agree with the required rows modulo $2,3,5$, respectively. All other prime exponents are coprime to 30. Thus even all the rotation congruences and the data of all proper powers do not force an element of order 30 from these equations.
+
+The formal rows fail a separate necessary condition for being realized by a unit. The character of the sign twist of the eight-point permutation representation is the sign times the number of fixed points. On the indicated full row its value would be
+\[
+2(-6)-3(5)+1(-3)-2(-1)+3(0)=-28.
+\]
+Every eigenvalue of a finite-order matrix has absolute value one, so the absolute trace in dimension eight is at most eight. Thus these rows cannot arise from a torsion unit. The argument above resolves neither general prime-power rational conjugacy nor the full spectrum question.
+
+\newpage
+\subsection{Scope of the companion verification}
+The companion script \texttt{verify.py} uses exact arithmetic. It checks differentials, signs, splice maps and cyclic comparisons on selected complexes, including tensor induction from nonnormal subgroups. For 95 prime-order samples in 11 groups it checks explicit rational conjugators and their inverses, partial augmentations of powers and the corresponding double-action traces. It also tests fixed lattices and transfers in these examples. For 11 composite-order units it checks 358 class projections on powers and the corresponding centralizer trace sums. The script tests the order-four examples and the formal rows in $S_8$, including the trace obstruction. These finite computations illustrate the arguments. The proofs above are independent of them.
+
+\section*{Author Contributions and AI Assistance}
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{9}
+\bibitem{CL}
+J.~A. Cohn and D. Livingstone,
+\href{https://doi.org/10.4153/CJM-1965-058-2}{On the structure of group algebras, I},
+\emph{Canad. J. Math.} \textbf{17} (1965), 583--593.
+
+\bibitem{EM18}
+F. Eisele and L. Margolis,
+\href{https://doi.org/10.1016/j.aim.2018.10.004}{A counterexample to the first Zassenhaus conjecture},
+\emph{Adv. Math.} \textbf{339} (2018), 599--641.
+\href{https://arxiv.org/abs/1710.08780}{arXiv:1710.08780}.
+
+\bibitem{EM25}
+F. Eisele and L. Margolis,
+\href{https://doi.org/10.1007/s13163-024-00513-5}{Units in blocks of defect 1 and the Zassenhaus conjecture},
+\emph{Rev. Mat. Complut.} \textbf{38} (2025), no.~3, 627--664.
+\href{https://arxiv.org/abs/2212.06634}{arXiv:2212.06634} (2022).
+
+\bibitem{Evens}
+L. Evens,
+\href{https://doi.org/10.1090/S0002-9947-1963-0153725-1}{A generalization of the transfer map in the cohomology of groups},
+\emph{Trans. Amer. Math. Soc.} \textbf{108} (1963), no.~1, 54--65.
+
+\bibitem{Hig}
+G. Higman,
+\href{https://doi.org/10.1112/plms/s2-46.1.231}{The units of group-rings},
+\emph{Proc. London Math. Soc.} (2) \textbf{46} (1940), no.~1, 231--248.
+
+\bibitem{Li}
+Hanxuan Li, \emph{Kimmerle's Prime Graph Conjecture},
+Zenodo, 13 December 2026.
+\href{https://doi.org/10.5281/zenodo.25159607}{doi:10.5281/zenodo.25159607}.
+
+\bibitem{MRSW}
+Z. Marciniak, J. Ritter, S.~K. Sehgal and A. Weiss,
+\href{https://doi.org/10.1016/0022-314X(87)90037-0}{Torsion units in integral group rings of some metabelian groups, II},
+\emph{J. Number Theory} \textbf{25} (1987), no.~3, 340--352.
+
+\bibitem{Zas}
+H.~J. Zassenhaus, On the torsion units of finite group rings,
+in \emph{Studies in Mathematics (in Honor of A. Almeida Costa)},
+Instituto de Alta Cultura, Lisbon, 1974, 119--126.
+\end{thebibliography}
+\end{document}

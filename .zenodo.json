@@ -1,0 +1,26 @@
+{
+  "title": "Rational Conjugacy of Prime-Order Torsion Units in Integral Group Rings",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-29",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Peng, Qian",
+      "type": "ContactPerson",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "notes": "Correspondence to Qian Peng (qianpeng@student.unimelb.edu.au).",
+  "description": "For every finite group G, we prove that every normalized unit of prime order in ℤG is conjugate in ℚG to an element of G, with no Sylow assumption and without the classification of finite simple groups. The key step is a classwise centralizer trace retraction. For each class of elements of order p, we realize the corresponding partial augmentation as a trace on a lattice that is a retract, modulo projectives, of the global fixed line. For a normalized unit u of order n and a prime p ∣ n, the sum of its partial augmentations over each fibre of the (n/p)th power map equals the partial augmentation of u^{n/p} at the image class. Consequently, if n=p^a or n=p^a q for distinct primes p, q and a ≥ 1, then G contains an element of order n. General prime-power rational conjugacy and equality of the full order spectra remain open. Eisele and Margolis disproved the unrestricted conjecture at composite order.\n\nThe companion script verify.py checks selected finite examples of the lattice constructions, conjugators, trace identities, power-map fibres and obstructions."
+}
