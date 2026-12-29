@@ -365,6 +365,8 @@ def nonintegral_sample(G, a):
         if len(K) != p+1 or (p == 3 and any(G.o[x] != 2 for x in K if x)):
             continue
         check({G.conj(a, k) for k in K} == set(K), "normalization")
+        # V. Bovdi, Oberwolfach Report 55/2007, Problem 4, p. 3231:
+        # u = a + (a - 1) h N, where N = 1 + a + ... + a^(p - 1).
         N = {G.pow(a, i): 1 for i in range(p)}
         v = G.left(h, N)
         u = add(unit(a), G.left(a, v), scale(-1, v))

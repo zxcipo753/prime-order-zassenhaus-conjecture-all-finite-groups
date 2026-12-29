@@ -19,10 +19,11 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-For every finite group $G$, we prove that every normalized unit of prime order in $\mathbb ZG$ is conjugate in $\mathbb QG$ to an element of $G$, with no Sylow assumption and without the classification of finite simple groups.
+For a finite group $G$, \href{https://doi.org/10.4153/CJM-1965-058-2}{Cohn and Livingstone (1965)} showed that every prime power $p^a$ occurring as the order of a normalized unit in $\mathbb ZG$ also occurs as an element order in $G$, and \href{https://doi.org/10.5281/zenodo.25159607}{Li (2026)} proved the same for $p^a q$, where $p,q$ are distinct primes and $a\ge1$.
+We prove that every normalized unit of prime order in $\mathbb ZG$ is conjugate in $\mathbb QG$ to an element of $G$, with no Sylow assumption and without the classification of finite simple groups.
 The key step is a classwise centralizer trace retraction. For each class of elements of order $p$, we realize the corresponding partial augmentation as a trace on a lattice that is a retract, modulo projectives, of the global fixed line.
 For a normalized unit $u$ of order $n$ and a prime $p\mid n$, the sum of its partial augmentations over each fibre of the $(n/p)$th power map equals the partial augmentation of $u^{n/p}$ at the image class.
-Consequently, if $n=p^a$ or $n=p^a q$ for distinct primes $p,q$ and $a\ge1$, then $G$ contains an element of order $n$. General prime-power rational conjugacy and equality of the full order spectra remain open. Eisele and Margolis disproved the unrestricted conjecture at composite order.
+This identity recovers both results on element orders. General prime-power rational conjugacy and equality of the full order spectra remain open. Eisele and Margolis disproved the unrestricted conjecture at composite order.
 \end{abstract}
 
 \section{Statements and strategy}\label{sec:1}
@@ -117,7 +118,9 @@ D=m^{-1}\sum_{j=0}^{m-1} B^j B_0^{-j}
 is the identity modulo $I$, is invertible by its determinant, and satisfies $BD=DB_0$ by reindexing. This change of basis commutes with $z$. For a constant matrix the trace of its product with $z$ vanishes since translation by $z$ on $U$ has no fixed basis vector.
 \end{proof}
 
-\begin{corollary}[Support]\label{th:4}
+For normalized units the support assertion below is Hertweck's theorem \cite[Theorem~2.3]{Her}. Eisele and Margolis \cite[Theorem~2.2(i)--(ii)]{EM25} record both the Berman--Higman theorem on the identity coefficient and the support assertion. We prove both here, allowing augmentation $-1$ in the support assertion.
+
+\begin{corollary}[Support and Berman--Higman]\label{th:4}
 For a torsion unit $w\in\mathbb ZG$ of order $d$, $\varepsilon_s(w)=0$ unless $|s|\mid d$. If $w$ is normalized and $d>1$, its identity coefficient vanishes.
 \end{corollary}
 
@@ -343,7 +346,7 @@ For $|g|=p$ and $c\in C_G(g)$ of order prime to $p$, the elements $c,g$ commute 
 \]
 Cancel the nonzero integer in $R$ before any reduction. Theorem~\ref{th:2} gives $\varepsilon_{g^{-1}}(u)\in\{0,1\}$. Inversion permutes the order-$p$ classes, and the partial augmentations sum to one. Thus exactly one class $a^G$ has value one. The same reasoning applies to each nonidentity power of $u$.
 
-\par\smallskip\noindent\textit{Compatibility of the classes.} For any prime $r$, any $w\in\mathbb ZG$ and any class $K$,
+\par\smallskip\noindent\textit{Compatibility of the classes.} We use the standard rotation congruence (cf.\ Margolis and del R\'io \cite[(1.2)]{MdR}). For any prime $r$, any $w\in\mathbb ZG$ and any class $K$,
 \begin{equation}\label{eq:11}
 \varepsilon_K(w^r)\equiv
        \sum_{S:\ S^r=K}\varepsilon_S(w)\pmod r,
@@ -370,8 +373,12 @@ s_d(w)=\sum_{\substack{s\in G\\ |s|=d}}w_s
 \]
 for the sum of the coefficients at elements of order $d$.
 
+In the terminology of Margolis and del R\'io \cite[\S1]{MdR}, equation~\eqref{eq:12} is the partial augmentation power property $\mathrm{PAP}(n/p)$. They proved $\mathrm{PAP}(k)$ for $\gcd(k,n)=1$ and for $k=n$, and hence for all powers of units of prime order \cite[Lemma~3.2]{MdR}. They also proved it for all powers when $u$ maps to $1$ in $\mathbb Z[G/N]$ for some nilpotent normal subgroup $N$ of $G$ \cite[Theorem~3.3]{MdR}.
+
+We establish $\mathrm{PAP}(n/p)$ for every finite group $G$, every normalized torsion unit $u$ of order $n$ in $\mathbb ZG$ and every prime $p\mid n$. Since $u^{n/p}$ has order $p$, Theorem~\ref{th:1} also identifies a unique target class with nonzero fibre sum. For $n=p$ the power map is the identity, so this uniqueness does not follow from $\mathrm{PAP}(1)$ alone.
+
 \begin{proposition}[Power-map fibre identity]\label{prop:3}
-If $p\mid n$ and $m=n/p$, then for every class $K$,
+If $p$ is a prime dividing $n$ and $m=n/p$, then for every class $K$,
 \begin{equation}\label{eq:12}
 \boxed{\displaystyle
        \sum_{S:\ S^m=K}\varepsilon_S(u)=\varepsilon_K(u^m).}
@@ -396,7 +403,7 @@ Writing $p^a$ for the exact $p$-part of $n$, the supported $s$ have $s^m\ne1$ pr
 \sum_{\substack{d\mid n\\p^a\mid d}}s_d(u)=1,\qquad
      \sum_{\substack{d\mid n\\p^a\nmid d}}s_d(u)=0.
 \end{equation}
-These are sums over orders of the kind in Li \cite[Theorem~B]{Li}. Equation \eqref{eq:12} retains the class of the prime-order power. If $n=p^a$, then $s_n(u)=1$, so $G$ has an element of order $n$.
+These sums also follow from Li \cite[Theorem~B]{Li}, support and augmentation one. Equation \eqref{eq:12} retains the class of the prime-order power. If $n=p^a$, then \eqref{eq:13} gives $s_n(u)=1$. In particular $G$ contains an element of order $n$, recovering the existence result of Cohn and Livingstone \cite[Theorem~4.1 and Corollary~4.1]{CL}.
 
 \subsection{Why prime-power rational conjugacy requires more}
 
@@ -470,14 +477,19 @@ The formal rows fail a separate necessary condition for being realized by a unit
 \]
 Every eigenvalue of a finite-order matrix has absolute value one, so the absolute trace in dimension eight is at most eight. Thus these rows cannot arise from a torsion unit. The argument above resolves neither general prime-power rational conjugacy nor the full spectrum question.
 
-\newpage
 \subsection{Scope of the companion verification}
-The companion script \texttt{verify.py} uses exact arithmetic. It checks differentials, signs, splice maps and cyclic comparisons on selected complexes, including tensor induction from nonnormal subgroups. For 95 prime-order samples in 11 groups it checks explicit rational conjugators and their inverses, partial augmentations of powers and the corresponding double-action traces. It also tests fixed lattices and transfers in these examples. For 11 composite-order units it checks 358 class projections on powers and the corresponding centralizer trace sums. The script tests the order-four examples and the formal rows in $S_8$, including the trace obstruction. These finite computations illustrate the arguments. The proofs above are independent of them.
+The companion script \texttt{verify.py} uses exact arithmetic. It checks differentials, signs, splice maps and cyclic comparisons on selected complexes, including tensor induction from nonnormal subgroups. For 95 prime-order samples in 11 groups it checks explicit rational conjugators and their inverses, partial augmentations of powers and the corresponding double-action traces. The 23 samples with a norm-rank obstruction to integral conjugacy come from V.~Bovdi's family $a+(a-1)h\widehat a$, where $\widehat a=\sum_{i=0}^{|a|-1}a^i$ \cite[Problem~4, p.~3231]{Bovdi}. The script also tests fixed lattices and transfers in these examples. For 11 composite-order units it checks 358 class projections on powers and the corresponding centralizer trace sums. The script tests the order-four examples and the formal rows in $S_8$, including the trace obstruction. These finite computations illustrate the arguments. The proofs above are independent of them.
 
 \section*{Author Contributions and AI Assistance}
 Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
 
-\begin{thebibliography}{9}
+\newpage
+\begin{thebibliography}{99}
+\bibitem{Bovdi}
+V. Bovdi, Problem~4, in
+\href{https://publications.mfo.de/bitstream/handle/mfo/3040/OWR_2007_55.pdf\#page=23}{\emph{Mini-Workshop: Arithmetik von Gruppenringen}},
+Oberwolfach Report No.~55/2007, p.~3231.
+
 \bibitem{CL}
 J.~A. Cohn and D. Livingstone,
 \href{https://doi.org/10.4153/CJM-1965-058-2}{On the structure of group algebras, I},
@@ -500,6 +512,10 @@ L. Evens,
 \href{https://doi.org/10.1090/S0002-9947-1963-0153725-1}{A generalization of the transfer map in the cohomology of groups},
 \emph{Trans. Amer. Math. Soc.} \textbf{108} (1963), no.~1, 54--65.
 
+\bibitem{Her}
+M. Hertweck, Partial augmentations and Brauer character values of torsion units in group rings,
+\href{https://arxiv.org/abs/math/0612429}{arXiv:math/0612429} (2007).
+
 \bibitem{Hig}
 G. Higman,
 \href{https://doi.org/10.1112/plms/s2-46.1.231}{The units of group-rings},
@@ -514,6 +530,12 @@ Zenodo, 13 December 2026.
 Z. Marciniak, J. Ritter, S.~K. Sehgal and A. Weiss,
 \href{https://doi.org/10.1016/0022-314X(87)90037-0}{Torsion units in integral group rings of some metabelian groups, II},
 \emph{J. Number Theory} \textbf{25} (1987), no.~3, 340--352.
+
+\bibitem{MdR}
+L. Margolis and \'A. del R\'io,
+\href{https://doi.org/10.1016/j.jpaa.2018.12.018}{Partial augmentations power property: A Zassenhaus Conjecture related problem},
+\emph{J. Pure Appl. Algebra} \textbf{223} (2019), no.~9, 4089--4101.
+\href{https://arxiv.org/abs/1706.04787}{arXiv:1706.04787}.
 
 \bibitem{Zas}
 H.~J. Zassenhaus, On the torsion units of finite group rings,
