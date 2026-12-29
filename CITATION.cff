@@ -1,8 +1,8 @@
 cff-version: 1.2.0
-message: "Please cite this work when using the manuscript or its companion verification script."
+message: "Please cite this work when using the manuscript, the verification script or the Lean 4 companion."
 type: software
 title: "Rational Conjugacy of Prime-Order Torsion Units in Integral Group Rings"
-version: "1.0.1"
+version: "1.0.2"
 date-released: "2026-12-29"
 authors:
   - family-names: Peng

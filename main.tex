@@ -23,7 +23,7 @@ For a finite group $G$, \href{https://doi.org/10.4153/CJM-1965-058-2}{Cohn and L
 We prove that every normalized unit of prime order in $\mathbb ZG$ is conjugate in $\mathbb QG$ to an element of $G$, with no Sylow assumption and without the classification of finite simple groups.
 The key step is a classwise centralizer trace retraction. For each class of elements of order $p$, we realize the corresponding partial augmentation as a trace on a lattice that is a retract, modulo projectives, of the global fixed line.
 For a normalized unit $u$ of order $n$ and a prime $p\mid n$, the sum of its partial augmentations over each fibre of the $(n/p)$th power map equals the partial augmentation of $u^{n/p}$ at the image class.
-This identity recovers both results on element orders. General prime-power rational conjugacy and equality of the full order spectra remain open. Eisele and Margolis disproved the unrestricted conjecture at composite order.
+This identity recovers both results on element orders. These arguments do not settle rational conjugacy at higher prime powers or equality of the full order spectra. Eisele and Margolis disproved the unrestricted conjecture at composite order.
 \end{abstract}
 
 \section{Statements and strategy}\label{sec:1}
@@ -480,8 +480,11 @@ Every eigenvalue of a finite-order matrix has absolute value one, so the absolut
 \subsection{Scope of the companion verification}
 The companion script \texttt{verify.py} uses exact arithmetic. It checks differentials, signs, splice maps and cyclic comparisons on selected complexes, including tensor induction from nonnormal subgroups. For 95 prime-order samples in 11 groups it checks explicit rational conjugators and their inverses, partial augmentations of powers and the corresponding double-action traces. The 23 samples with a norm-rank obstruction to integral conjugacy come from V.~Bovdi's family $a+(a-1)h\widehat a$, where $\widehat a=\sum_{i=0}^{|a|-1}a^i$ \cite[Problem~4, p.~3231]{Bovdi}. The script also tests fixed lattices and transfers in these examples. For 11 composite-order units it checks 358 class projections on powers and the corresponding centralizer trace sums. The script tests the order-four examples and the formal rows in $S_8$, including the trace obstruction. These finite computations illustrate the arguments. The proofs above are independent of them.
 
+\subsection*{Formalization}
+The Stage-1 Lean~4 development \texttt{PrimeOrder} proves three of the nine numbered results in full, namely Lemma~\ref{th:3}, Corollary~\ref{th:4} and Lemma~\ref{th:7}. The proof of Lemma~\ref{th:7} uses a tensor product of cyclic complexes of length two. Theorems~\ref{th:1}--\ref{th:2}, Lemmas~\ref{th:5}--\ref{th:6} and~\ref{th:8}, and Proposition~\ref{prop:3} remain partial in Lean. In particular, the Lean deductions of rational conjugacy and the fibre identity assume the requisite splittings, projectivity conditions and retractions. The finite tests in \texttt{verify.py} are independent of the formalization.
+
 \section*{Author Contributions and AI Assistance}
-Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
 
 \newpage
 \begin{thebibliography}{99}
