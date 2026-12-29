@@ -3,7 +3,7 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-29",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "creators": [
     {
       "name": "Peng, Qian",
@@ -22,5 +22,14 @@
     }
   ],
   "notes": "Correspondence to Qian Peng (qianpeng@student.unimelb.edu.au).",
-  "description": "For a finite group G, Cohn and Livingstone (1965) showed that every prime power p^a occurring as the order of a normalized unit in ℤG also occurs as an element order in G, and Li (2026, Zenodo 25159607) proved the same for p^a q, where p, q are distinct primes and a ≥ 1. We prove that every normalized unit of prime order in ℤG is conjugate in ℚG to an element of G, with no Sylow assumption and without the classification of finite simple groups. The key step is a classwise centralizer trace retraction. For each class of elements of order p, we realize the corresponding partial augmentation as a trace on a lattice that is a retract, modulo projectives, of the global fixed line. For a normalized unit u of order n and a prime p ∣ n, the sum of its partial augmentations over each fibre of the (n/p)th power map equals the partial augmentation of u^{n/p} at the image class. This is the partial augmentation power property PAP(n/p) of Margolis and del Río. The prime-order theorem singles out the unique image class with nonzero fibre sum. The identity recovers both results on element orders. These arguments do not settle rational conjugacy at higher prime powers or equality of the full order spectra. Eisele and Margolis disproved the unrestricted conjecture at composite order.\n\nThe companion script verify.py checks selected finite examples of the lattice constructions, conjugators, trace identities, power-map fibres and obstructions. The partial Stage-1 Lean 4 formalization in PrimeOrder-lean4-stage1-v102.tar.gz proves Lemma 3, Corollary 4 and Lemma 7 in full, while Theorems 1–2, Lemmas 5–6 and 8, and Proposition 3 remain partial in Lean."
+  "description": "For a finite group G, Cohn and Livingstone (1965) showed that every prime power p^a occurring as the order of a normalized unit in ℤG also occurs as an element order in G, and Li (2026, Zenodo 25159607) proved the same for p^a q, where p, q are distinct primes and a ≥ 1. We prove that every normalized unit of prime order in ℤG is conjugate in ℚG to an element of G, with no Sylow assumption and without the classification of finite simple groups. The key step is a classwise centralizer trace retraction. For each class of elements of order p, we realize the corresponding partial augmentation as a trace on a lattice that is a retract, modulo projectives, of the global fixed line. For a normalized unit u of order n and a prime p ∣ n, the sum of its partial augmentations over each fibre of the (n/p)th power map equals the partial augmentation of u^{n/p} at the image class. This is the partial augmentation power property PAP(n/p) of Margolis and del Río. The prime-order theorem singles out the unique image class with nonzero fibre sum. The identity recovers both results on element orders. These arguments do not settle rational conjugacy at higher prime powers or equality of the full order spectra. Eisele and Margolis disproved the unrestricted conjecture at composite order.\n\nThe companion script verify.py checks selected finite examples of the lattice constructions, conjugators, trace identities, power-map fibres and obstructions. The companion archive PrimeOrder-lean4-e2e-v103.tar.gz contains Lean 4 proofs of all nine numbered results under the hypotheses stated in the paper.",
+  "license": "cc-by-4.0",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/prime-order-zassenhaus-conjecture-all-finite-groups",
+      "relation": "isSupplementedBy",
+      "scheme": "url",
+      "resource_type": "software"
+    }
+  ]
 }
