@@ -13,17 +13,17 @@
 \widowpenalty=10000
 \clubpenalty=10000
 \title{Rational Conjugacy of Prime-Order Torsion Units\\in Integral Group Rings}
-\author{Qian Peng\thanks{Corresponding author: \texttt{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
 \date{December 29, 2026}
-
+\newtheorem*{application}{Theorem}\newtheorem*{splitting}{Corollary}
 \begin{document}
 \maketitle
 \begin{abstract}
 For every finite group $G$ and every prime $p$, each unit of order $p$ and augmentation one in $\mathbb ZG$ is conjugate in $\mathbb QG$ to an element of $G$.
-The proof separates the order-$p$ diagonals in a double action lattice. Transfer embeds the resulting centralizer fixed lattices as simultaneous direct summands of the global fixed lattice.
-For a normalized unit $u\in\mathbb ZG$ of order $n$ and a prime $p\mid n$, the sum of its partial augmentations over each fibre of the $(n/p)$th power map is the partial augmentation of $u^{n/p}$ at the image class.
-We also classify matrices over $\mathbb ZG$ satisfying $U^p=I$ up to conjugacy over $\mathbb QG$, even with prescribed integral augmentation.
-When the entrywise augmentation is the identity, the representatives are diagonal matrices with entries in $G$.
+If a Sylow $p$-subgroup of $G$ is abelian, every finite $p$-subgroup of the augmentation-one units embeds abstractly in it.
+The proof separates the order-$p$ diagonals in a double action lattice. Transfer splits the centralizer fixed lattices simultaneously. A determinant on one summand detects central commutators.
+For a normalized unit of order $n$ and each prime $p\mid n$, we prove the partial augmentation power property at $n/p$.
+We classify matrices over $\mathbb ZG$ satisfying $U^p=I$ up to conjugacy over $\mathbb QG$, also for prescribed integral augmentation. For augmentation $I$ the representatives are diagonal matrices of group elements.
 \end{abstract}
 
 \section{Statements and strategy}\label{sec:1}
@@ -40,12 +40,12 @@ for the partial augmentation at the conjugacy class $s^G$. We also put $\varepsi
 Let $p$ be a prime and let $u\in V(\mathbb ZG)$ have order $p$. There are $a\in G$ of order $p$ and $X\in(\mathbb QG)^\times$ such that $uX=Xa$. More precisely, for every integer $j$, the unique class with nonzero partial augmentation for $u^j$ is $(a^j)^G$, where the value is one.
 \end{theorem}
 
-The proof uses neither a Sylow hypothesis nor the classification of finite simple groups. The same argument in arbitrary rank solves the Matrix Zassenhaus Problem at prime order. Section~\ref{sec:matrices} describes exactly which signed partial augmentations of the matrix trace occur for a prescribed augmentation matrix. A second application concerns finite abelian $p$-subgroups of $V(\mathbb ZG)$. We show in Section~\ref{sec:abelian} that each embeds abstractly in a Sylow $p$-subgroup of $G$ whenever the latter is abelian.
+The proof uses neither a Sylow hypothesis nor the classification of finite simple groups. In Section~\ref{sec:abelian} we also prove the weak Sylow theorem when a Sylow $p$-subgroup $P$ of $G$ is abelian. Every finite $p$-subgroup of $V(\mathbb ZG)$ then embeds abstractly in $P$. The issue is to exclude a central element of order $p$ in the derived group of such a subgroup. For $\mathrm{PSL}(3,q)$ and $\mathrm{PSU}(3,q)$ in characteristic $p$, Section~\ref{sec:plane} gives the sharp bound $q^2$ on the orders of finite abelian $p$-subgroups of the normalized units. In arbitrary matrix size, Section~\ref{sec:matrices} solves the Matrix Zassenhaus Problem at prime order and determines exactly which signed partial augmentations of the trace occur for a prescribed augmentation matrix.
 
 \subsection*{Partial augmentations and earlier results}
-Higman's work on units of group rings \cite{Hig} includes the finite abelian case, in which a normalized torsion unit is itself a group element. Cohn and Livingstone \cite{CL} proved that the order of a torsion unit of augmentation one divides the exponent of $G$. The criterion of Marciniak, Ritter, Sehgal and Weiss \cite[Theorem~2.5]{MRSW} characterizes rational conjugacy by nonnegativity of all partial augmentations of the powers $u^d$ for $d$ dividing the order of $u$. We give the passage to rational conjugacy directly in Section~7.
+Higman's work on units of group rings \cite{Hig} includes the finite abelian case, in which a normalized torsion unit is itself a group element. Cohn and Livingstone \cite{CL} proved that the order of a torsion unit of augmentation one divides the exponent of $G$. The criterion of Marciniak, Ritter, Sehgal and Weiss \cite[Theorem~2.5]{MRSW} characterizes rational conjugacy by nonnegativity of all partial augmentations of the powers $u^d$ for $d$ dividing the order of $u$. We give the passage to rational conjugacy directly in Section~\ref{sec:7}.
 
-Eisele and Margolis \cite[Theorem~A]{EM18} constructed a counterexample of order $7\cdot19$. For prime order $p$, they proved rational conjugacy when a Sylow $p$-subgroup has order $p$ \cite[Theorem~1.2]{EM25}. Theorem~\ref{th:1} removes this hypothesis. The corresponding result on the existence of elements of order $pq$ under the same Sylow hypothesis is due to Caicedo and Margolis \cite[Theorem~1.1]{CM}.
+Eisele and Margolis \cite[Theorem~A]{EM18} constructed a counterexample of order $7\cdot19$. The prime-order question was singled out in \cite[\S6]{Survey}. Eisele and Margolis settled it when a Sylow $p$-subgroup has order $p$ \cite[Theorem~1.2]{EM25}. Theorem~\ref{th:1} removes this hypothesis. The corresponding result on the existence of elements of order $pq$ under the same Sylow hypothesis is due to Caicedo and Margolis \cite[Theorem~1.1]{CM}.
 
 In a preprint, Li \cite[Theorems~A--C]{Li} gives an argument for the prime graph assertion for all finite groups and for the occurrence of orders $p^a q$ with $p\ne q$ prime and $a\ge1$. His Theorem~B sums the coefficients over elements whose orders have the same $p$-part as the unit order. Such a sum allows cancellation between classes. We use Li's ideas of comparing periodic sequences and taking a trace on invariants \cite[Lemma~2.1 and Propositions~2.3 and~3.3]{Li}. His decomposition separates the external subgroup from all nontrivial diagonals together. We separate individual diagonals, even when they commute. We give the full argument, including the order consequences, below.
 
@@ -83,7 +83,7 @@ In particular, for $n=p$ and $x=t$ this says
 If $F\simeq R$ with trivial action, $L_g$ is projective or is a direct sum of one trivial copy of $R$ and a projective. The trace $\tr(x\mid L_g)$ in \eqref{eq:2} is therefore either zero for every such $x$ or one for every such $x$. If $T$ is a $p$-group, in this rank-one situation $L_g$ itself is $0$ or $R$.
 \end{theorem}
 
-In $S_4$ the double transpositions $(12)(34)$ and $(13)(24)$ commute and are conjugate. Both diagonals survive in the intersection of the two centralizers times $T$. Sections~\ref{sec:3}--\ref{sec:5} separate them by a single comparison acting invertibly on one side and nilpotently on the other, modulo projectives. Section~\ref{sec:6} proves Theorem~\ref{th:2} and strengthens \eqref{eq:1} to a simultaneous splitting for arbitrary cyclic $T$. In particular the rank-one alternative $L_g=0$ or $L_g\simeq R$ holds for all $n$.
+In $S_4$ the double transpositions $(12)(34)$ and $(13)(24)$ commute and are conjugate. Both diagonals survive in the intersection of the two centralizers times $T$. Sections~\ref{sec:3}--\ref{sec:5} construct a single comparison acting invertibly on one side and nilpotently on the other, modulo projectives. Any map between the two restrictions intertwines these actions, so its stable class vanishes. Section~\ref{sec:6} upgrades \eqref{eq:1} to a simultaneous splitting for arbitrary cyclic $T$. In particular $L_g=0$ or $L_g\simeq R$ for all $n$ when $F$ is a trivial line.
 
 \section{Traces and cyclic subgroups}\label{sec:2}
 
@@ -240,7 +240,7 @@ For the first implication in \eqref{eq:8}, use $B$ from \eqref{eq:7}. Its actual
 For the second implication, realize $1-a^m$ for every positive $m$ by subtracting the $m$-fold splice from the periodic sequence of the same length. Its restriction is a unit on $Q$, so the first implication makes it a unit on $K$. In the finite stable ring, take $m$ beyond the preperiod of the powers of $a$ and divisible by their period. Then $a^{2m}=a^m$, so $(1-a^m)a^m=0$ forces $a^m=0$.
 \end{proof}
 
-To apply \eqref{eq:8} to two distinct subgroups we need one sequence with opposite behaviour on them. We use the action on $E/J$. Its $W$-orbits index the factors of a tensor product, and the point $J$ supplies a section in degree one.
+To apply \eqref{eq:8} to two distinct subgroups we need one sequence with opposite behaviour on them. The $W$-orbits on $E/J$ index the factors of a tensor product, and the point $J$ supplies a section in degree one.
 
 \begin{lemma}[A separating sequence]\label{th:7}
 For a finite group $E$, a central subgroup $W$ of order $p$ and a subgroup $J$ with $J\cap W=1$, there is an even sequence \eqref{eq:5} over $E$ whose positive-degree terms are free on $W$ and whose bottom differential has a section over $J$.
@@ -270,8 +270,8 @@ If either $Q$ or $Q'$ is missing from $K$, \eqref{eq:9} gives a projective sourc
 \end{proof}
 
 \section{Transfer to the global fixed space}\label{sec:6}
-
-\begin{proof}[Proof of Theorem~\ref{th:2}] The decomposition exists by successively splitting nontrivial direct sums, which decreases ranks. Restriction to $C$ preserves projectivity, so all the summands are projective on the kernel of $H\to T$. The summands of $N_g$ meet the hypotheses of Lemma~\ref{th:8}. Only projectivity on $Q$ is assumed for $P_g$ beyond the restriction to $C$.
+\begin{splitting}[Simultaneous splitting] In Theorem~\ref{th:2} choose one $g$ per class with $g^p=1$. The combined transfer $A:\bigoplus_g L_g\to F$ is a split injection. Its source has no nonzero projective summand, and $A$ is an isomorphism if $\tau$ acts trivially on $F$.\end{splitting}
+\begin{proof}[Proof of Theorem~\ref{th:2} and the corollary] The decomposition exists by successively splitting nontrivial direct sums, which decreases ranks. Restriction to $C$ preserves projectivity, so all the summands are projective on the kernel of $H\to T$. The summands of $N_g$ meet the hypotheses of Lemma~\ref{th:8}. Only projectivity on $Q$ is assumed for $P_g$ beyond the restriction to $C$.
 
 \par\smallskip\noindent\textit{The two transfers.} In $A_g$, replacing a representative $a$ by $ac$ has no effect because $i_g(v)$ is $C$-fixed. Left multiplication permutes the cosets, giving a $G$-fixed sum. In $B_g$, every $G$-fixed vector is $C$-fixed and $\pi_g$ is $C$-equivariant. All operations commute with $T$.
 
@@ -405,7 +405,7 @@ Write $p^a$ for the exact $p$-part of $n$. For $m=n/p$ and $|s|\mid n$ we have $
 \end{equation}
 These sums also follow from Li \cite[Theorem~B]{Li}, support and augmentation one. Equation \eqref{eq:12} retains the class of the prime-order power. If $n=p^a$, then \eqref{eq:13} gives $s_n(u)=1$. In particular $G$ contains an element of order $n$, recovering the existence result of Cohn and Livingstone \cite[Theorem~4.1 and Corollary~4.1]{CL}.
 
-\subsection{The order spectrum}
+\subsection{The order spectrum}\label{sec:spectrum}
 
 The spectrum question asks whether each finite order in $V(\mathbb ZG)$ occurs in $G$. The converse always holds by the basis embedding. There are two further cases in which the available sums suffice, recovering Li \cite[Theorems~A and~C]{Li}.
 
@@ -421,12 +421,65 @@ The spectrum question asks whether each finite order in $V(\mathbb ZG)$ occurs i
 
 \end{itemize}
 
-\subsection{Abelian subgroups and roots of elements of order \texorpdfstring{$p$}{p}}\label{sec:abelian}
+\subsection{A weak Sylow theorem}\label{sec:abelian}
 
-Suppose a Sylow $p$-subgroup $P$ of $G$ is abelian. Then every finite abelian $p$-subgroup $U$ of $V(\mathbb ZG)$ is isomorphic to a subgroup of $P$. This is an assertion about abstract embeddings. For background on the weak and strong Sylow questions, including the $p$-constrained case and the case of abelian Sylow $2$-subgroups, see Kimmerle and Margolis \cite[Theorem~2.5]{KM}.
+B\"achle and Margolis \cite{BM} discuss whether abelian Sylow $p$-subgroups of $G$ force the finite $p$-subgroups of $V(\mathbb ZG)$ to be abelian. They prove this for $\mathrm{PSL}(2,p^3)$. For earlier results, including the $p$-constrained case and abelian Sylow $2$-subgroups, see \cite[Theorem~2.5]{KM}.
 
-\begin{proof}
-We first give a divisibility test valid for arbitrary $G$. Fix $i\ge1$ and let $E\le V(\mathbb ZG)$ be a finite elementary abelian $p$-group, with each member a $p^{i-1}$th power in $V(\mathbb ZG)$. For any abelian $p$-subgroup $D\le G$, put
+\begin{application}[Abelian Sylow subgroups]
+If $P$ is an abelian Sylow $p$-subgroup of $G$, every finite $p$-subgroup of $V(\mathbb ZG)$ is isomorphic to a subgroup of $P$.
+\end{application}
+
+The assertion concerns abstract embeddings. Over $\mathbb QG$ individual rational conjugacies can fail to give a common conjugator \cite[Theorem~4.1]{KM}.
+
+\par\smallskip\noindent\textit{Central commutators.}
+We first work without any Sylow hypothesis. Let $z\in V(\mathbb ZG)$ have order $p$, let $a$ be its representative from Theorem~\ref{th:1}, and take a Sylow $p$-subgroup $D$ of $C_G(a)$. Thus $a\in Z(D)$. With $V=V(\mathbb ZG)$ we claim
+\[
+ z\in [C_V(z),C_V(z)]\quad\Longrightarrow\quad a\in[D,D].
+\]
+An ordinary determinant on the whole regular lattice would count all conjugates of $a$ together. We take determinants on the summand for just one diagonal. The point is to control the error made by projecting onto this summand.
+
+Put $T=\langle t\rangle$ of order $p$, $H=D\times T$ and $Q=\langle(a,t)\rangle$. On $M=RG$ let $D$ act on the left and $t$ by right multiplication by $z^{-1}$. Split $M=N\oplus Y$ over $RH$, where $N$ is the sum of the indecomposable summands nonprojective on $Q$ and $Y$ is projective on $Q$.
+
+\par\smallskip\noindent\textit{Projection modulo projectives.}
+Every $H$-map $Y\to N$ factors through a projective. Indeed, fix an indecomposable summand $X$ of $N$. We show that $Z=X\otimes_R Y^\vee$ is projective, with $Y^\vee$ the $R$-dual with contragredient action. This holds on $Q$ by projectivity of $Y|_Q$ and self-duality of the regular lattice.
+
+Choose a chain from $Q$ to $H$ with each step $J\lhd K$ of index $p$, using a composition series of $H/Q$. Suppose $Z|_J$ is projective. Inflate the cyclic sequence of length two from $K/J$ to $K$. It has a bottom section on $Q$, so by Lemma~\ref{th:6} its comparison on $X|_K$ is stably nilpotent, using the original projection $H\to T$ for the reference sequence. Tensoring this chain map with $Y^\vee|_K$ gives a comparison of the same sequences tensored with $Z|_K$. Its class in $\underline{\operatorname{End}}_K(Z|_K)$ is still nilpotent since tensoring preserves projectives. Yet the two middle terms of the target are now copies of the projective $\operatorname{Ind}_J^K(Z|_J)$, and the reference terms remain projective. The reverse comparison of Lemma~\ref{th:5} makes this very class invertible. Hence $[1_{Z|_K}]=0$, proving the induction.
+
+Any $H$-map $f:Y\to X$ now factors through $Z\otimes_R Y$ by $y\mapsto f\otimes y$ followed by evaluation, identifying $Z$ with $\operatorname{Hom}_R(Y,X)$.
+
+Consequently the $N,N$ block of an $H$-endomorphism of $M$ is multiplicative modulo projectives. Every such block coming from an automorphism is itself invertible. Indeed $1_N-e$ is invertible for any $e$ through a projective, by Lemma~\ref{th:6} on each diagonal block and the elimination argument of Section~\ref{sec:6}. Apply this to both products with the block of the inverse.
+
+Let $w\in C_V(z)$ act by right multiplication by $w^{-1}$. These are $H$-automorphisms and $z$ acts as $t$. If $z$ is a product of commutators in $C_V(z)$, take the same product of commutators of the corresponding blocks, obtaining $B\in\operatorname{Aut}_{RH}(N)$. Then
+\[
+ t B^{-1}=1_N+\beta\alpha,\qquad
+ N\xrightarrow{\alpha}(RH)^m\xrightarrow{\beta}N,
+\]
+since any projective factorization can be taken through a free module.
+
+\par\smallskip\noindent\textit{The determinant.}
+Pass to a splitting field of characteristic zero over $\mathbb Q_p$. For each linear character $\psi$ of $H$ let $N_\psi$ be its eigenspace after scalar extension. On this space $B$ has determinant one. Hence
+\[
+ \psi(t)^{\dim N_\psi}=\det(1+\beta\alpha\mid N_\psi)
+   =\det(1+\alpha\beta\mid ((RH)^m)_\psi).
+\]
+The last equality is the rectangular determinant identity. In particular these values are evaluations at $\psi$ of a \emph{single} element of $R[H^{\rm ab}]$. Take the matrix of $1+\alpha\beta$ on the free module, abelianize its entries and take its determinant. Indeed the left $\psi$-line of a regular copy is spanned by $\sum_{h\in H}\psi(h)^{-1}h$, on which right multiplication by $x$ acts by $\psi(x)$.
+
+By \eqref{eq:9}, $\chi_N$ vanishes off $Q$. Here every cyclic subgroup of $H$ containing $Q$ equals $Q$, since its projection onto $T$ is nontrivial on its order-$p$ subgroup. On $Q\setminus\{1\}$ the trace equals $|C_G(a)|$ by Lemma~\ref{th:3} on $Y$, \eqref{eq:4} and Theorem~\ref{th:1}. Character averaging gives
+\[
+ \dim N_\psi=l+k\,{\bf1}_{\psi|_Q=1},\qquad
+ l=\frac{\operatorname{rank}_R N-|C_G(a)|}{|H|},\qquad
+ k=[C_G(a):D].
+\]
+In particular $l$ is an integer by taking $\psi$ nontrivial on $T$ and trivial on $D$. Write bars for images in $H^{\rm ab}$. Since linear characters separate elements of the split abelian group algebra, the integral determinant just found must be
+\[
+ \bar t^{\,l}\left(1+(\bar t^{\,k}-1)\frac1p\sum_{q\in Q}\bar q\right).
+\]
+But $p\nmid k$ and $|\bar Q|=p$. If $\bar a\ne1$, the cosets $\bar Q$ and $\bar t^{\,k}\bar Q$ are disjoint, so the coefficient at $\bar t^{\,l}$ is $1-1/p\notin R$. This proves the claim.
+
+\begin{proof}[Proof of the weak Sylow theorem]
+Let $U$ be a finite $p$-subgroup of $V$. If $U$ is nonabelian, its nontrivial normal subgroup $[U,U]$ meets $Z(U)$ in an element $z$ of order $p$, by the class equation. Then $U\le C_V(z)$, so the claim would put $a$ in $[D,D]$. This is impossible since $D$ lies in a conjugate of $P$. Thus $U$ is abelian.
+
+To compare the cyclic factors we use a divisibility test valid for arbitrary $G$. Fix $i\ge1$ and let $E\le V(\mathbb ZG)$ be a finite elementary abelian $p$-group, with each member a $p^{i-1}$th power in $V(\mathbb ZG)$. For any abelian $p$-subgroup $D\le G$, put
 \[
  B=\big\langle b\in D:b^p=1,\ b=x^{p^{i-1}}\text{ for some }x\in G\big\rangle .
 \]
@@ -436,16 +489,67 @@ For $1\ne v\in E$ write $v=w^{p^{i-1}}$. Then $w$ has order $p^i$. By Theorem~\r
 
 Extend each complex linear character of $B$ to $D$. This can be done one generator at a time, assigning to a generator of order $h$ modulo the current subgroup an $h$th root of the prescribed value on its $h$th power. Their direct sum restricts to the regular character on $B$. Induce this representation from $D$ to $G$. Its trace on the selected class is zero, since each fixed coset contributes the trace at a nonidentity element of $B$ and all other cosets contribute zero. Extending linearly to the group ring gives trace zero at $v$ as well. Averaging over $E$ now gives the integer $[G:D]\,|B|/|E|$.
 
-For a finite abelian $p$-group $A$ write $A_i=\{x^{p^{i-1}}:x\in A\}\cap\{y\in A:y^p=1\}$. Apply the test with $E=U_i$ and $D=P$. In this case $B=P_i$. Indeed if $x^{p^{i-1}}=b\in P$ with $b^p=1$, then $\langle x\rangle$ and $P$ are $p$-subgroups of $C_G(b)$, and $P$ is Sylow there. Conjugate $x$ into $P$ inside this centralizer. Since $p\nmid[G:P]$, it follows that $|U_i|\le |P_i|$ for all $i$. In a decomposition into cyclic groups, $\log_p|A_i|$ counts the factors of order at least $p^i$. Ordering the factors by decreasing size now gives the asserted embedding factor by factor.
+For a finite abelian $p$-group $A$ write $A_i=\{x^{p^{i-1}}:x\in A\}\cap\{y\in A:y^p=1\}$. Apply this test with $E=U_i$ and $D=P$. In this case $B=P_i$. Indeed if $x^{p^{i-1}}=b\in P$ with $b^p=1$, then $\langle x\rangle$ and $P$ are $p$-subgroups of $C_G(b)$, and $P$ is Sylow there. Conjugate $x$ into $P$ inside this centralizer. Since $p\nmid[G:P]$, it follows that $|U_i|\le |P_i|$ for all $i$. In a decomposition into cyclic groups, $\log_p|A_i|$ counts the factors of order at least $p^i$. Ordering the factors by decreasing size now gives the asserted embedding factor by factor.
 \end{proof}
 
-There is also a test for excluding nonabelian $p$-subgroups when $P$ is abelian. For each $a\in P$ of order $p$, put $O_a=a^G\cap P$. Suppose that for every such $a$ there exist a linear character $\lambda$ of $P$ and a $p$th root of unity $\xi\ne1$ with
+For comparison, an ordinary character test suffices for some fusion patterns. Put $O_a=a^G\cap P$ for $a\in P$ of order $p$. A central commutator $z$ as above would force every nontrivial eigenvalue $\xi$ of $z$ to have multiplicity divisible by $p$ in every complex representation of $G$ extended to $U$. Indeed the eigenspace is $U$-stable and its determinant kills $[U,U]$. For a linear character $\lambda$ of $P$, compare the characters induced from $\lambda$ and from the trivial character. At $a$, length-$p$ cycles on $G/P$ contribute equally, and each $b\in O_a$ accounts for $[C_G(a):P]$ fixed cosets. The difference of the $\xi$-multiplicities is therefore
 \[
- p\nmid \big|\{b\in O_a:\lambda(b)=\xi\}\big|.
+ [C_G(a):P]\,|\{b\in O_a:\lambda(b)=\xi\}|.
 \]
-Then every finite $p$-subgroup of $V(\mathbb ZG)$ embeds abstractly in $P$.
+By Theorem~\ref{th:1} this excludes $z$ if the count is prime to $p$, for instance if $|O_a|<p$ and $\xi=\lambda(a)\ne1$. In $A_4$ at $p=2$ every nontrivial $\lambda$ takes the value $-1$ twice on the three involutions. The determinant on a single diagonal avoids this cancellation.
 
-Indeed, in a nonabelian finite $p$-subgroup $W$ choose $z$ of order $p$ in $Z(W)\cap[W,W]$. Such elements exist by the class equation for conjugation on $[W,W]$. In any complex representation of $G$ extended to $W$ via the group ring, the $\xi$-eigenspace of $z$ is $W$-stable. The determinant on it kills commutators, so its dimension is divisible by $p$ whenever $\xi\ne1$ occurs. By Theorem~\ref{th:1} we may compute these multiplicities at some $a\in P$ of order $p$. Compare the representations induced from $\lambda$ and from the trivial character of $P$. Each length-$p$ cycle on $G/P$ contributes a regular character in both. For each $b\in O_a$ there are $[C_G(a):P]$ fixed cosets $hP$ with $h^{-1}ah=b$. Thus the difference of multiplicities at $\xi$ is the displayed count times $[C_G(a):P]$, prime to $p$ for the indicated choice. This contradiction proves the test. The condition holds, for instance, if $|O_a|<p$ for each $a$, by choosing $\lambda(a)\ne1$. It can fail even in $A_4$ at $p=2$, where every nontrivial character of the Klein four subgroup takes the value $-1$ twice on the three involutions.
+\par\smallskip\noindent\textit{The three questions for the projective line.}
+Let $G=\mathrm{PSL}(2,q)$, $q=p^f$. The upper unitriangular group is elementary abelian of order $q$ and Sylow by the order formula. Thus every finite $p$-subgroup of $V$ is elementary abelian of order at most $q$, answering the last question of Hertweck, H\"ofert and Kimmerle \cite[concluding remarks]{HHK}. For odd $p$ every unit of order $p$ has augmentation one, so Theorem~\ref{th:1} gives the rational conjugacy asked for there. Finally, a torsion unit in $V$ of order divisible by $p$ has order $p$. Indeed a nonidentity unipotent has centralizer a $p$-group in $G$. Conjugation of its unipotent lift to a scalar multiple preserves the sole eigenvalue, forcing the scalar to be one. In a Jordan basis its centralizer in $\mathrm{SL}(2,q)$ is upper unitriangular up to sign. Thus a second prime divisor is excluded by the two-prime case of Section~\ref{sec:spectrum}, and $p^2$ by \eqref{eq:13}.
+
+\subsection{The linear and unitary groups in dimension three}\label{sec:plane}
+
+The elementary abelian subgroup question in \cite[Problem~7]{Survey} also arises for nonabelian Sylow subgroups. In dimension three a single character estimate works with opposite signs for the two families.
+
+\begin{application}[Defining characteristic]
+Let $q=p^f$. Suppose
+\[
+ \mathrm{PSL}(3,q)\le G\le\mathrm{PGL}(3,q)
+ \quad\text{or}\quad
+ \mathrm{PSU}(3,q)\le G\le\mathrm{PGU}(3,q).
+\]
+Every finite abelian $p$-subgroup $A$ of $V(\mathbb ZG)$ has order at most $q^2$, and equality occurs. Every elementary abelian $A$ embeds abstractly in $G$. In the unitary case and for odd $p$ in the linear case this holds for all such abelian $A$. For $q=p$ every finite $p$-subgroup of $V(\mathbb ZG)$ embeds abstractly in $G$.
+\end{application}
+
+\begin{proof}
+In the linear case the upper unitriangular group is a Sylow $p$-subgroup of order $q^3$ by counting ordered bases. Its first-row subgroup is elementary abelian of order $q^2$.
+
+In the unitary case let $\mathrm{GU}(3,q)$ denote the full isometry group of the Hermitian form with ones on the antidiagonal and zeros elsewhere. Its upper unitriangular group consists of
+\[
+ s(x,z)=\begin{pmatrix}1&x&z\\0&1&-x^q\\0&0&1\end{pmatrix},
+ \qquad x,z\in\mathbb F_{q^2},\qquad z+z^q=-x^{q+1}.
+\]
+Each $x$ gives $q$ choices for $z$ by surjectivity of the field trace. The isotropic lines are the first coordinate line and the $q^3$ lines through the last columns displayed above. Any $p$-subgroup containing these matrices fixes an isotropic line by counting orbits. Only the first line is fixed by all $s(0,z)$, and its stabilizer preserves the perpendicular plane, so is upper triangular with diagonal quotient of order prime to $p$. This proves the Sylow assertion. The law $s(x,z)s(y,w)=s(x+y,z+w-xy^q)$ shows that the group is nonabelian and that the elements with $x\in\mathbb F_q$ form an abelian subgroup of order $q^2$. For $p=2$ their squares $s(0,x^2)$ run through a group of order $q$, so this subgroup is $C_4^f$.
+
+In both cases the displayed Sylow subgroups lie in the special groups and project injectively since the scalar kernels have order prime to $p$. Their exponent is $p$ for odd $p$ and four for $p=2$, by $(I+N)^p=I+N^p$ with $N^3=0$. In characteristic two an involution has fixed space of dimension two on the natural module and an element of order four has fixed space of dimension one, using the unipotent lifts.
+
+Put $b=q$ in the linear case and $b=-q$ in the unitary case. We use a character $\chi$ of degree $d=q^2+b$ with values $b,0$ on nonidentity unipotents of fixed space dimension two, one, respectively. In the linear case take the real permutation representation on projective points restricted to the subspace of coordinate sum zero. In the unitary case use the complex Weil character of $\mathrm{GU}(3,q)$, given by \cite[\S2, p.~239]{KT}
+\[
+ w(g)=-(-q)^{\dim_{\mathbb F_{q^2}}\ker(g-I)}.
+\]
+Take the subspace fixed by all $q+1$ unitary scalars, so the action descends to the projective group. At a unipotent $g$ the resulting character is $(w(g)-q)/(q+1)$, since every nonidentity scalar multiple has no eigenvalue one. This gives exactly the stated values, including the degree.
+
+Extend the representation linearly to the group ring and restrict to the units. By \eqref{eq:13} each $p$-power order of a unit in $V(\mathbb ZG)$ occurs in $G$. If $u\in A$ has order $p$, Theorem~\ref{th:1} gives $\chi(u)\in\{0,b\}$. If $u$ has order four in characteristic two, then $\chi(u)=0$, since the coefficient sum on involutions is zero by \eqref{eq:13} and Corollary~\ref{th:4}.
+
+Let $m$ be the trivial multiplicity in $\chi|_A$. The other multiplicities are nonnegative integers of sum $d-m$. Since $\chi^2=b\chi$ off the identity in $A$,
+\[
+ m^2+d-m\le \langle\chi,\chi\rangle_A
+     =b m+\frac{d q^2}{|A|}.
+\]
+If $|A|>q^2$, then $|A|\ge p q^2$ and completing the square gives
+\[
+ d\le (b+1)^2/4+d/p<d,
+\]
+as $(b+1)^2/(4d)+1/p\le(q+1)/(4q)+1/p\le7/8$. For odd $p$ every such $A$ is elementary abelian, so the exhibited subgroups give the abelian embeddings in both families. In the linear case the first-row subgroup also gives the elementary abelian assertion for $p=2$. In the unitary case at $p=2$, put $E=\{a\in A:a^2=1\}$. Averaging over $E$ gives $q^2/|E|-q\ge0$. Thus $A$ has at most $f$ cyclic factors and exponent at most four, so embeds in $C_4^f$.
+
+Finally let $q=p$. Any finite $p$-subgroup $U$ of the normalized units has order dividing $|G|$ by averaging the regular trace over $U$ and using Corollary~\ref{th:4}. For odd $p$, a nonabelian $U$ must have order $p^3$ and exponent $p$, hence is isomorphic to either Sylow group above. Indeed $U/Z(U)\simeq C_p^2$, and two lifts of a basis have commutator generating the centre. These relations give at most $p^3$ words in normal form. This includes the linear case at $p=3$ considered conditionally in \cite[Proposition~4.3(a)]{KM}.
+
+For $p=2$ the Sylow groups are dihedral and quaternion of order eight, respectively, cases also covered by \cite[Theorem~2.5(c)]{KM}. The bound excludes abelian $U$ of order eight. In the unitary case the bound on $|E|$ excludes a Klein four group, hence also a dihedral group of order eight. In the linear case every abelian group of order dividing four embeds. A quaternion subgroup would have central involution of trace two in the real representation of degree six above, giving a two-dimensional $(-1)$-eigenspace. On this plane two quaternion generators would anticommute and both square to $-I$. Identifying the first with multiplication by $i$ on $\mathbb C$, the second would be antilinear and have nonnegative scalar square.
+\end{proof}
 
 \subsection{Why prime-power rational conjugacy requires more}
 
@@ -591,7 +695,7 @@ Consider the linear map
 \]
 It is well defined since $p\in\pi\mathcal O$ and $(A-I_d)E=\pi E$. Its kernel consists of classes admitting an $A$-fixed lift, equivalently those with $Ny\in pY$. Indeed if $Ny=pz$, then $z$ is fixed and $y-z\in E$. Conversely an $A$-fixed lift has norm in $pY$, and changing the lift by $E+pY$ preserves this property. The displayed map therefore has the same rank $\rho$ as the map $[y]\mapsto [Ny]$ into $Y/pY$.
 
-By reordering the basis of $B$ and adding integer multiples of its vectors to one another we can leave only the first $\rho$ columns nonzero. Choose $\rho$ independent rows and subtract their combinations from the remaining rows to make those zero as well. Each row addition lifts to an automorphism of the sum of ideals by the lifting observation above. In these coordinates adjust the lifts of the basis of $B$ by elements of $E$ to remove the components of $(A-I_d)y$ in all unused ideals, and to make all unused columns fixed. Consequently $Y$ splits over $\mathbb Z$ into $a-\rho$ trivial lines, $b-\rho$ cyclotomic ideals and a remaining $A$-stable summand.
+By reordering the basis of $B$ and adding integer multiples of its vectors to one another we can leave only the first $\rho$ columns nonzero. Choose $\rho$ independent rows and subtract their combinations from the remaining rows to make those zero as well. Each addition from a selected row to an unused row lifts by the ideal homomorphisms above to a triangular automorphism, inverted by subtracting the same map. No interchange of ideals is needed. In these coordinates adjust the lifts of the basis of $B$ by elements of $E$ to remove the components of $(A-I_d)y$ in all unused ideals, and to make all unused columns fixed. Consequently $Y$ splits over $\mathbb Z$ into $a-\rho$ trivial lines, $b-\rho$ cyclotomic ideals and a remaining $A$-stable summand.
 
 Put $x=\sum_S c_S^+$ and $y=\sum_S c_S^-$. The two stated conditions give $a-x=b-y\ge\rho$. On $x$ trivial lines and $y$ ideal summands multiply the corresponding integral blocks of $A$ by representatives of the prescribed classes, with the positive and negative multiplicities respectively. Each ideal block has trace $-1$. The untouched blocks together have trace zero. The result has $p$th power $I_d$ and the required vector. Conjugating back by the integral change of basis gives augmentation exactly $A$.
 \end{proof}
@@ -602,13 +706,18 @@ For example, take $D$ again to be the companion matrix of $1+X+\cdots+X^{p-1}$. 
 The companion script \texttt{verify.py} uses exact arithmetic. It checks differentials, signs, splice maps and cyclic comparisons on selected complexes, including tensor induction from nonnormal subgroups and tests with exterior complexes. For 95 prime-order samples in 11 groups it checks explicit rational conjugators and their inverses, partial augmentations of powers and the corresponding double-action traces. The 23 samples with a norm-rank obstruction to integral conjugacy come from V.~Bovdi's family $a+(a-1)h\widehat a$, where $\widehat a=\sum_{i=0}^{|a|-1}a^i$ \cite[Problem~4, p.~3231]{Bovdi}. The script also tests fixed lattices and transfers in these examples. For 11 composite-order units it checks 358 class projections on powers and the corresponding centralizer trace sums. The script tests the order-four examples and the formal rows in $S_8$, including the trace obstruction. These finite computations illustrate the arguments. The proofs above are independent of them.
 
 \section*{Formalization}
-The Lean~4 companion \texttt{PrimeOrder} proves all nine numbered statements under their stated hypotheses. These are Theorems~\ref{th:1} and~\ref{th:2}, Lemma~\ref{th:3}, Corollary~\ref{th:4}, Lemmas~\ref{th:5}--\ref{th:8} and Proposition~\ref{prop:3}. It constructs the class summands and proves the stable retraction and the tensor induction identities needed for detection. In \eqref{eq:7} the formal proof obtains a commuting factor by a lift after the first coset. It uses the rotation congruence for compatibility of the powers in Theorem~\ref{th:1}. The simultaneous splitting in Section~\ref{sec:6}, the matrix classification (including prescribed augmentation), the matrix power property, the subgroup and order consequences and the examples are additional arguments on paper. The finite checks are independent of the formal proofs.
+The Lean~4 companion \texttt{PrimeOrder} proves the nine numbered statements under their stated hypotheses. These are Theorems~\ref{th:1} and~\ref{th:2}, Lemma~\ref{th:3}, Corollary~\ref{th:4}, Lemmas~\ref{th:5}--\ref{th:8} and Proposition~\ref{prop:3}. It constructs the class summands and proves the stable retraction and the tensor induction identities needed for detection. In \eqref{eq:7} the formal proof obtains a commuting factor by a lift after the first coset. It uses the rotation congruence for compatibility of the powers in Theorem~\ref{th:1}. The simultaneous splitting in Section~\ref{sec:6}, the order consequences, the subgroup results in Sections~\ref{sec:abelian}--\ref{sec:plane} (including the weak Sylow theorem), the matrix results in Section~\ref{sec:matrices} and the examples are proved only on paper.
 
 \section*{Author Contributions and AI Assistance}
 Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
 
 \clearpage
 \begin{thebibliography}{99}
+\bibitem{BM}
+A. B\"achle and L. Margolis,
+\href{https://doi.org/10.1007/s00013-015-0784-z}{Torsion subgroups in the units of the integral group ring of $\mathrm{PSL}(2,p^3)$},
+\emph{Arch. Math. (Basel)} \textbf{105} (2015), no.~1, 1--11.
+
 \bibitem{Bovdi}
 V. Bovdi, Problem~4, in
 \href{https://publications.mfo.de/bitstream/handle/mfo/3040/OWR_2007_55.pdf\#page=23}{\emph{Mini-Workshop: Arithmetik von Gruppenringen}},
@@ -650,14 +759,24 @@ L. Evens,
 M. Hertweck, Partial augmentations and Brauer character values of torsion units in group rings,
 \href{https://arxiv.org/abs/math/0612429}{arXiv:math/0612429} (2007).
 
+\bibitem{HHK}
+M. Hertweck, C.~R. H\"ofert and W. Kimmerle,
+\href{https://doi.org/10.1515/JGT.2009.019}{Finite groups of units and their composition factors in the integral group rings of the groups $\mathrm{PSL}(2,q)$},
+\emph{J. Group Theory} \textbf{12} (2009), no.~6, 873--882.
+
 \bibitem{Hig}
 G. Higman,
 \href{https://doi.org/10.1112/plms/s2-46.1.231}{The units of group-rings},
 \emph{Proc. London Math. Soc.} (2) \textbf{46} (1940), no.~1, 231--248.
 
+\bibitem{KT}
+N.~M. Katz and P.~H. Tiep,
+\href{https://doi.org/10.1016/j.jalgebra.2019.02.039}{Moments of Weil representations of finite special unitary groups},
+\emph{J. Algebra} \textbf{561} (2020), 237--255.
+
 \bibitem{KM}
 W. Kimmerle and L. Margolis,
-\href{https://arxiv.org/abs/1605.09599}{$p$-subgroups of units in $\mathbb ZG$},
+\href{https://doi.org/10.1090/conm/688/13833}{$p$-subgroups of units in $\mathbb ZG$},
 in \emph{Groups, Rings, Group Rings, and Hopf Algebras},
 Contemp. Math. \textbf{688}, Amer. Math. Soc., Providence, RI, 2017, 169--179.
 
@@ -682,6 +801,11 @@ L. Margolis and \'A. del R\'io,
 \href{https://doi.org/10.1016/j.jpaa.2018.12.018}{Partial augmentations power property: A Zassenhaus Conjecture related problem},
 \emph{J. Pure Appl. Algebra} \textbf{223} (2019), no.~9, 4089--4101.
 \href{https://arxiv.org/abs/1706.04787}{arXiv:1706.04787}.
+
+\bibitem{Survey}
+L. Margolis and \'A. del R\'io,
+\href{https://doi.org/10.32037/agta-2019-009}{Finite subgroups of group rings: a survey},
+\emph{Adv. Group Theory Appl.} \textbf{8} (2019), 1--37.
 
 \bibitem{Reiner}
 I. Reiner,

@@ -2,7 +2,7 @@
   "title": "Rational Conjugacy of Prime-Order Torsion Units in Integral Group Rings",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "publication_date": "2026-12-29",
   "creators": [
     {
@@ -22,7 +22,7 @@
     }
   ],
   "notes": "Correspondence to Qian Peng (qianpeng@student.unimelb.edu.au).",
-  "description": "For every finite group G and prime p, every unit of order p and augmentation one in ℤG is conjugate in ℚG to an element of G. The proof separates the order-p diagonals in a double action lattice and splits the transfers to the global fixed lattice simultaneously. For a normalized torsion unit of order n and each prime p dividing n, it gives the partial augmentation power property at n/p. If a Sylow p-subgroup of G is abelian, every finite abelian p-subgroup of the normalized units embeds abstractly in it. We classify matrices over ℤG satisfying U^p = I up to conjugacy over ℚG and determine the possible classes for each prescribed integral augmentation matrix. For augmentation I the representatives are diagonal matrices of group elements.\n\nThe archived Lean 4 companion proves the nine numbered statements. The simultaneous splitting, matrix results, subgroup and order consequences and examples are paper arguments. The script verify.py tests selected finite examples.",
+  "description": "For every finite group G and every prime p, each unit of order p and augmentation one in ℤG is conjugate in ℚG to an element of G. The proof separates the order-p diagonals of a double action lattice and splits the transfers from their fixed lattices simultaneously. For units of order n this gives the partial augmentation power property at n/p for each prime p dividing n. We also classify matrices over ℤG satisfying U^p = I up to conjugacy over ℚG, including the case of prescribed integral augmentation.\n\nA determinant on one diagonal detects central commutators. It yields a weak Sylow theorem whenever a Sylow p-subgroup P of G is abelian. Every finite p-subgroup of the normalized units then embeds abstractly in P. For PSL(3,q) ≤ G ≤ PGL(3,q) and PSU(3,q) ≤ G ≤ PGU(3,q), with q a power of p, the largest abelian p-subgroups of the normalized units have order q². Every elementary abelian p-subgroup embeds abstractly in G. For q = p the weak Sylow theorem holds in defining characteristic.",
   "license": "cc-by-4.0",
   "related_identifiers": [
     {
