@@ -1,0 +1,81 @@
+version: v0.4
+project:
+  name: "Rational Conjugacy of Prime-Order Torsion Units in Integral Group Rings"
+  description: "For every finite group G and every prime p, every normalized torsion unit of order p in the integral group ring ZG is rationally conjugate in QG to an element of G, formalizing the prime-order case of the First Zassenhaus Conjecture without solvability or nilpotency hypotheses. PrimeOrderChallenge declares all nine numbered statements from the manuscript (rational conjugacy, projective/periodic classwise stable retraction and trace identities, torsion unit support and identity-coefficient criteria, periodic lattice comparison and splitting lemmas, intersection factorization, and partial-augmentation power congruences for prime divisors r of any finite torsion order d), while simultaneous centralizer splitting, Sylow embedding applications, and matrix-ring analogues remain paper-only results outside Lean."
+  url: https://github.com/zxcipo753/prime-order-zassenhaus-conjecture-all-finite-groups
+  authors:
+    - name: Qian Peng
+      orcid: "0009-0009-2486-2485"
+    - name: Peiwei Wu
+  responsible_maintainers:
+    - name: Qian Peng
+      orcid: "0009-0009-2486-2485"
+  corresponding_author: Qian Peng
+  contact: qianpeng@student.unimelb.edu.au
+  license: MIT
+  license_note: "MIT covers this Lean 4 repository snapshot; the Zenodo preprint retains Creative Commons Attribution 4.0 International (CC BY 4.0)."
+
+classification:
+  arxiv: [math.RA, math.GR, math.RT]
+  msc2020: ["20C05", "16S34", "16U60"]
+
+sources:
+  - type: paper
+    title: "Rational Conjugacy of Prime-Order Torsion Units in Integral Group Rings"
+    authors: [Qian Peng, Peiwei Wu]
+    id: "doi:10.5281/zenodo.25778898"
+    location: "Zenodo v1.1.0, 29 December 2026"
+    relationship: formalizes
+    author_endorsement: participated
+    license: CC-BY-4.0
+    note: "Concept DOI 10.5281/zenodo.25746348. Upstream manuscript main.tex at repository https://github.com/zxcipo753/prime-order-zassenhaus-conjecture-all-finite-groups commit 9b164bfb11fa9fff524867d8a633073a30dc18c6. All nine numbered statements agree verbatim between Zenodo v1.1.0 (72 KB main.tex) and pinned commit 9b164bfb... (which drops an abelian unit-subgroup assumption in prose line 426 and adds a paper-only result at lines 508-516)."
+  - type: paper
+    title: "Kimmerle's Prime Graph Conjecture"
+    authors: [Hanxuan Li]
+    id: "doi:10.5281/zenodo.25159607"
+    location: "Zenodo preprint, 13 December 2026"
+    relationship: background
+    note: "Periodic comparison and invariant-trace antecedent underlying the periodic lattice framework."
+  - type: paper
+    title: "Finite groups of matrices over group rings"
+    authors: [Gerald Cliff, Alfred Weiss]
+    id: "doi:10.1090/S0002-9947-99-02319-3"
+    location: "Transactions of the American Mathematical Society 352(1), 2000"
+    relationship: background
+    note: "Double-lattice and p-adic lattice framework referenced in the manuscript matrix discussion."
+  - type: paper
+    title: "A counterexample to the first Zassenhaus conjecture"
+    authors: [Florian Eisele, Leo Margolis]
+    id: "doi:10.1016/j.aim.2018.10.004"
+    location: "Advances in Mathematics 339, 2018"
+    relationship: background
+    note: "Composite-order counterexample motivating restriction of rational conjugacy to prime orders."
+  - type: paper
+    title: "Partial augmentations power property: A Zassenhaus Conjecture related problem"
+    authors: [Leo Margolis, Ángel del Río]
+    id: "doi:10.1016/j.jpaa.2018.12.018"
+    location: "Journal of Pure and Applied Algebra 223, 2019"
+    relationship: background
+    note: "Background for partial-augmentation power properties in Proposition 3."
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: Antigravity
+    - method: agent
+      tool_setup: Codex
+  notes: "Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting."
+
+review:
+  status: agent-reviewed
+  notes: "Compiled and checked on Linux Lean 4.35.0 via lake --wfail build, lake comparator comparator.json, and con-ron --verified, alongside an independent editorial pre-audit against the cited manuscript and formalization metadata contract prior to remote branch publication."
+
+scope:
+  included: "PrimeOrderChallenge declares ten targets capturing all nine numbered statements of the manuscript: theorem1, theorem2, lemma3, corollary4, lemma5, lemma6, lemma7, lemma8, intersection_factor (an ambient-group intersection specialization of Lemma 8), and proposition3. Auxiliary equivariance, short-exact splitting, periodic-lattice, factors, compareAt, Periods, and ClassChoice definitions needed by the statements are included in PrimeOrderChallenge."
+  conventions: "Finite groups G carry Fintype and Group instances with p : Nat and Fact (Nat.Prime p), working over p-adic integers Z_[p] and group rings MonoidAlgebra Z G and MonoidAlgebra Q G. In theorem1, u is a normalized torsion unit of exact order p conjugated in (MonoidAlgebra Q G)ˣ by an arbitrary rational unit X to an order-p element a in G, matching class indicators on every integer j. Corollary 4 covers all torsion units for support divisibility (including augmentation -1), requiring normalization and order > 1 only for vanishing of the identity coefficient. Lemma 5 generalizes periodic comparison sequences to arbitrary PIDs and arbitrary finite cyclic groups T; Lemma 8 generalizes subgroup containment to compatible injective embeddings while intersection_factor records literal subgroup intersections inside an ambient group. Proposition 3 holds for every integer k of a normalized torsion unit of finite order d and every prime divisor r of d with exponent d / r (without restricting d/r to prime powers)."
+  excluded: "Excluded from both PrimeOrderChallenge and this formalization (as documented in manuscript Section 8 / line 709): simultaneous centralizer diagonal splitting, absence of projective summands, isomorphism criterion, arbitrary-cyclic rank-one strengthening, order sums and spectrum consequences, weak Sylow / centralizer / divisibility / projective-group applications, limitations and concrete examples, and all matrix-ring M_m(ZG) results including fibres and prescribed augmentation. Tensor induction (Lemma 7 proof ingredient) and rotation (Lemma 11 proof ingredient) are proof methods without separate comparator targets; composite-order rational conjugacy (counterexampled by Eisele-Margolis) lies outside theorem1."
+  permitted_axioms: [propext, Quot.sound, Classical.choice]
+
+known_gaps:
+  - "Only prime-order units are proved rationally conjugate (composite orders fail the First Zassenhaus Conjecture in general); Proposition 3 covers partial augmentations at every prime divisor r | d with exponent d/r."
+  - "Paper-only consequences and matrix generalizations (simultaneous splitting, Sylow subgroup embeddings, order/spectrum bounds, and M_m(ZG) results per manuscript line 709) are outside this Lean formalization."

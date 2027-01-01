@@ -1,0 +1,21 @@
+{
+  "challenge_module": "PrimeOrderChallenge",
+  "solution_module": "PrimeOrderSolution",
+  "theorem_names": [
+    "PrimeOrder.theorem1",
+    "PrimeOrder.theorem2",
+    "PrimeOrder.lemma3",
+    "PrimeOrder.corollary4",
+    "PrimeOrder.lemma5",
+    "PrimeOrder.lemma6",
+    "PrimeOrder.lemma7",
+    "PrimeOrder.lemma8",
+    "PrimeOrder.intersection_factor",
+    "PrimeOrder.proposition3"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
